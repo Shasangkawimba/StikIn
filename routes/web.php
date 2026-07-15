@@ -1,0 +1,26 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\BookingController;
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\BookingManagementController;
+use App\Http\Controllers\Admin\PsUnitController;
+
+Route::get('/', [BookingController::class, 'units'])->name('booking.units');
+Route::get('/schedule/{unit}', [BookingController::class, 'schedule'])->name('booking.schedule');
+Route::get('/book/{unit}', [BookingController::class, 'form'])->name('booking.form');
+Route::post('/book/{unit}', [BookingController::class, 'store'])->name('booking.store');
+Route::get('/summary/{booking}', [BookingController::class, 'summary'])->name('booking.summary');
+
+// Admin Auth (Dummy UI for now)
+Route::get('/login', function () {
+    return view('admin.login');
+})->name('login');
+
+// Admin routes (without real auth for UI testing in Step 2)
+Route::prefix('admin')->name('admin.')->group(function () {
+    Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+    Route::get('/bookings', [BookingManagementController::class, 'index'])->name('bookings.index');
+    Route::get('/units', [PsUnitController::class, 'index'])->name('units.index');
+    Route::get('/units/form', function () { return view('admin.units.form'); })->name('units.form'); // Dummy route for UI review
+});
