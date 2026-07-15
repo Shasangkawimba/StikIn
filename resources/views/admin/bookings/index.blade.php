@@ -2,15 +2,39 @@
 @section('title', 'Kelola Booking')
 
 @section('content')
-<div class="mb-6 flex items-center justify-between">
+<div class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
     <div>
         <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Data Booking</h1>
         <p class="text-sm font-medium text-slate-500 mt-1">Kelola jadwal dan konfirmasi pembayaran pelanggan.</p>
     </div>
+    
+    <form action="{{ route('admin.bookings.index') }}" method="GET" class="flex items-center gap-2">
+        <select name="status" onchange="this.form.submit()" class="px-4 py-2.5 rounded-xl bg-white border-2 border-slate-200 font-bold text-slate-700 text-sm outline-none focus:border-blue-500 brutal-shadow cursor-pointer">
+            <option value="all" {{ $currentStatus === 'all' ? 'selected' : '' }}>Semua Status</option>
+            <option value="PENDING_PAYMENT" {{ $currentStatus === 'PENDING_PAYMENT' ? 'selected' : '' }}>Pending Payment</option>
+            <option value="CONFIRMED" {{ $currentStatus === 'CONFIRMED' ? 'selected' : '' }}>Confirmed</option>
+            <option value="COMPLETED" {{ $currentStatus === 'COMPLETED' ? 'selected' : '' }}>Completed</option>
+            <option value="CANCELLED" {{ $currentStatus === 'CANCELLED' ? 'selected' : '' }}>Cancelled</option>
+        </select>
+    </form>
 </div>
 
+@if(session('success'))
+<div class="mb-6 bg-green-50 border-2 border-green-200 rounded-xl p-4 flex items-center">
+    <svg class="w-5 h-5 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+    <p class="text-sm font-bold text-green-700">{{ session('success') }}</p>
+</div>
+@endif
+
+@if(session('error'))
+<div class="mb-6 bg-red-50 border-2 border-red-200 rounded-xl p-4 flex items-center">
+    <svg class="w-5 h-5 text-red-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+    <p class="text-sm font-bold text-red-700">{{ session('error') }}</p>
+</div>
+@endif
+
 <!-- Desktop Table View -->
-<div class="hidden md:block bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+<div class="hidden md:block bg-white rounded-2xl border-2 border-slate-100 brutal-shadow overflow-hidden">
     <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse">
             <thead>
@@ -50,10 +74,21 @@
                     </td>
                     <td class="px-6 py-5 text-right space-x-2 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">
                         @if($booking->status->value === 'PENDING_PAYMENT')
-                            <button class="text-green-700 font-bold hover:bg-green-100 bg-green-50 px-4 py-2 rounded-xl transition-colors border border-green-200 shadow-sm">Konfirmasi</button>
-                            <button class="text-red-700 font-bold hover:bg-red-100 bg-red-50 px-4 py-2 rounded-xl transition-colors border border-red-200 shadow-sm">Batal</button>
+                            <div class="inline-flex gap-2">
+                                <form action="{{ route('admin.bookings.confirm', $booking) }}" method="POST">
+                                    @csrf
+                                    <button class="text-green-700 font-bold hover:bg-green-100 bg-green-50 px-4 py-2 rounded-xl transition-colors border border-green-200 shadow-sm">Konfirmasi</button>
+                                </form>
+                                <form action="{{ route('admin.bookings.cancel', $booking) }}" method="POST" onsubmit="return confirm('Yakin ingin membatalkan booking ini?');">
+                                    @csrf
+                                    <button class="text-red-700 font-bold hover:bg-red-100 bg-red-50 px-4 py-2 rounded-xl transition-colors border border-red-200 shadow-sm">Batal</button>
+                                </form>
+                            </div>
                         @elseif($booking->status->value === 'CONFIRMED')
-                            <button class="text-blue-700 font-bold hover:bg-blue-100 bg-blue-50 px-4 py-2 rounded-xl transition-colors border border-blue-200 shadow-sm">Selesai</button>
+                            <form action="{{ route('admin.bookings.complete', $booking) }}" method="POST" class="inline-block">
+                                @csrf
+                                <button class="text-blue-700 font-bold hover:bg-blue-100 bg-blue-50 px-4 py-2 rounded-xl transition-colors border border-blue-200 shadow-sm">Selesai</button>
+                            </form>
                         @endif
                     </td>
                 </tr>
@@ -66,7 +101,7 @@
 <!-- Mobile Card View -->
 <div class="md:hidden space-y-4">
     @foreach($bookings as $booking)
-    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+    <div class="bg-white rounded-2xl border-2 border-slate-100 brutal-shadow p-5 space-y-4">
         <div class="flex justify-between items-start">
             <div>
                 <h3 class="font-bold text-slate-900 text-lg">{{ $booking->customer_name }}</h3>
@@ -96,10 +131,19 @@
         @if(in_array($booking->status->value, ['PENDING_PAYMENT', 'CONFIRMED']))
         <div class="flex gap-2 pt-1">
             @if($booking->status->value === 'PENDING_PAYMENT')
-                <button class="flex-1 text-green-700 font-bold bg-green-50 py-3 rounded-xl border border-green-200 shadow-sm active:bg-green-100">Konfirmasi</button>
-                <button class="flex-1 text-red-700 font-bold bg-red-50 py-3 rounded-xl border border-red-200 shadow-sm active:bg-red-100">Batal</button>
+                <form action="{{ route('admin.bookings.confirm', $booking) }}" method="POST" class="flex-1">
+                    @csrf
+                    <button class="w-full text-green-700 font-bold bg-green-50 py-3 rounded-xl border border-green-200 shadow-sm active:bg-green-100">Konfirmasi</button>
+                </form>
+                <form action="{{ route('admin.bookings.cancel', $booking) }}" method="POST" class="flex-1" onsubmit="return confirm('Yakin ingin membatalkan?');">
+                    @csrf
+                    <button class="w-full text-red-700 font-bold bg-red-50 py-3 rounded-xl border border-red-200 shadow-sm active:bg-red-100">Batal</button>
+                </form>
             @elseif($booking->status->value === 'CONFIRMED')
-                <button class="w-full text-blue-700 font-bold bg-blue-50 py-3 rounded-xl border border-blue-200 shadow-sm active:bg-blue-100">Selesai</button>
+                <form action="{{ route('admin.bookings.complete', $booking) }}" method="POST" class="w-full">
+                    @csrf
+                    <button class="w-full text-blue-700 font-bold bg-blue-50 py-3 rounded-xl border border-blue-200 shadow-sm active:bg-blue-100">Selesai</button>
+                </form>
             @endif
         </div>
         @endif

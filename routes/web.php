@@ -21,7 +21,13 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 // Admin routes (Protected)
 Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+    
+    // Booking Management
     Route::get('/bookings', [BookingManagementController::class, 'index'])->name('bookings.index');
+    Route::post('/bookings/{booking}/confirm', [BookingManagementController::class, 'confirm'])->name('bookings.confirm');
+    Route::post('/bookings/{booking}/cancel', [BookingManagementController::class, 'cancel'])->name('bookings.cancel');
+    Route::post('/bookings/{booking}/complete', [BookingManagementController::class, 'complete'])->name('bookings.complete');
+
     Route::get('/units', [PsUnitController::class, 'index'])->name('units.index');
     Route::get('/units/form', function () { return view('admin.units.form'); })->name('units.form'); // Dummy route for UI review
 });
