@@ -10,9 +10,9 @@
     </a>
 </div>
 
-<div class="bg-white rounded-[1.5rem] sm:rounded-[2rem] border border-slate-200 shadow-sm max-w-4xl mx-auto overflow-hidden">
+<div class="bg-white rounded-[1.5rem] sm:rounded-[2rem] border-2 border-slate-100 p-1 overflow-hidden brutal-shadow max-w-4xl mx-auto">
     <!-- Header Area -->
-    <div class="p-6 sm:p-8 md:p-10 pb-8 border-b border-slate-100 bg-slate-50/50">
+    <div class="p-6 sm:p-8 md:p-10 pb-8 border-b-2 border-slate-100 bg-slate-50/50 rounded-t-[1.3rem] sm:rounded-t-[1.8rem]">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div>
                 <div class="inline-flex items-center justify-center px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-bold uppercase tracking-wider mb-3">

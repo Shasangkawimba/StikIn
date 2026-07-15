@@ -7,6 +7,7 @@ use App\Models\PsUnit;
 use App\Enums\BookingStatus;
 use App\Exceptions\BookingConflictException;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use App\Actions\Notifications\SendWhatsAppNotificationAction;
 
 class CreateBookingAction
@@ -47,7 +48,7 @@ class CreateBookingAction
             try {
                 // SendWhatsAppNotificationAction::run($booking); // TODO: implement later
             } catch (\Exception $e) {
-                \Log::error('Failed to send WhatsApp notification for new booking: ' . $e->getMessage());
+                Log::error('Failed to send WhatsApp notification for new booking: ' . $e->getMessage());
             }
 
             return $booking;

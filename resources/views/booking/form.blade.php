@@ -11,7 +11,7 @@
 </div>
 
 <div class="max-w-2xl mx-auto">
-    <div class="bg-white rounded-[1.5rem] sm:rounded-[2rem] border border-slate-200 shadow-sm p-6 sm:p-8 md:p-12 overflow-hidden" x-data="bookingForm()" x-init="init({{ $unit->price_per_hour }})">
+    <div class="bg-white rounded-[1.5rem] sm:rounded-[2rem] border-2 border-slate-100 p-6 sm:p-8 md:p-12 overflow-hidden brutal-shadow" x-data="bookingForm()" x-init="init({{ $unit->price_per_hour }})">
         
         <div class="mb-8 sm:mb-10 pb-6 sm:pb-8 border-b border-slate-100">
             <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-3">Data Pemesan</h1>
@@ -85,7 +85,7 @@
                     <p class="text-blue-800 font-semibold text-sm mb-0.5">Total Pembayaran</p>
                     <p class="text-2xl sm:text-3xl font-extrabold text-blue-600 tracking-tight" x-text="formattedTotal">Rp{{ number_format($unit->price_per_hour, 0, ',', '.') }}</p>
                 </div>
-                <button type="submit" class="w-full sm:w-auto py-3.5 px-6 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-bold rounded-xl transition-colors text-center whitespace-nowrap">
+                <button type="submit" class="w-full sm:w-auto py-3.5 px-6 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-bold rounded-xl transition-colors text-center whitespace-nowrap brutal-shadow">
                     Konfirmasi Booking
                 </button>
             </div>
