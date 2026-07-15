@@ -29,5 +29,8 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::post('/bookings/{booking}/complete', [BookingManagementController::class, 'complete'])->name('bookings.complete');
 
     Route::get('/units', [PsUnitController::class, 'index'])->name('units.index');
-    Route::get('/units/form', function () { return view('admin.units.form'); })->name('units.form'); // Dummy route for UI review
+    Route::get('/units/create', [PsUnitController::class, 'create'])->name('units.create');
+    Route::post('/units', [PsUnitController::class, 'store'])->name('units.store');
+    Route::get('/units/{unit}/edit', [PsUnitController::class, 'edit'])->name('units.edit');
+    Route::put('/units/{unit}', [PsUnitController::class, 'update'])->name('units.update');
 });

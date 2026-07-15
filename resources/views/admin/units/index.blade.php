@@ -7,14 +7,21 @@
         <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Daftar Unit</h1>
         <p class="text-sm font-medium text-slate-500 mt-1">Kelola konsol PlayStation yang tersedia untuk dirental.</p>
     </div>
-    <a href="{{ route('admin.units.form') }}" class="w-full sm:w-auto px-5 py-3 bg-blue-600 text-white font-bold rounded-xl hover:bg-blue-700 active:bg-blue-800 transition-colors shadow-sm flex items-center justify-center">
+    <a href="{{ route('admin.units.create') }}" class="w-full sm:w-auto px-5 py-3 bg-blue-600 text-white font-bold rounded-xl hover:bg-blue-700 active:bg-blue-800 transition-colors brutal-shadow flex items-center justify-center">
         <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path></svg>
         Tambah Unit
     </a>
 </div>
 
+@if(session('success'))
+<div class="mb-6 bg-green-50 border-2 border-green-200 rounded-xl p-4 flex items-center">
+    <svg class="w-5 h-5 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+    <p class="text-sm font-bold text-green-700">{{ session('success') }}</p>
+</div>
+@endif
+
 <!-- Desktop Table View -->
-<div class="hidden md:block bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+<div class="hidden md:block bg-white rounded-2xl border-2 border-slate-100 brutal-shadow overflow-hidden">
     <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse">
             <thead>
@@ -49,7 +56,7 @@
                         @endif
                     </td>
                     <td class="px-6 py-5 text-right space-x-2 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">
-                        <a href="{{ route('admin.units.form') }}" class="inline-block text-blue-700 font-bold hover:bg-blue-100 bg-blue-50 px-4 py-2 rounded-xl transition-colors border border-blue-200 shadow-sm">Edit</a>
+                        <a href="{{ route('admin.units.edit', $unit) }}" class="inline-block text-blue-700 font-bold hover:bg-blue-100 bg-blue-50 px-4 py-2 rounded-xl transition-colors border border-blue-200 shadow-sm">Edit</a>
                     </td>
                 </tr>
                 @endforeach
@@ -61,7 +68,7 @@
 <!-- Mobile Card View -->
 <div class="md:hidden space-y-4">
     @foreach($units as $unit)
-    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4 flex flex-col">
+    <div class="bg-white rounded-2xl border-2 border-slate-100 brutal-shadow p-5 space-y-4 flex flex-col">
         <div class="flex items-start justify-between">
             <div class="flex items-center">
                 <div class="w-10 h-10 rounded-xl bg-slate-50 flex items-center justify-center mr-3 border border-slate-200 shrink-0">
@@ -84,7 +91,7 @@
         
         <div class="flex items-center justify-between pt-3 border-t border-slate-100 mt-1">
             <p class="font-extrabold text-slate-900 text-xl">Rp{{ number_format($unit->price_per_hour, 0, ',', '.') }} <span class="text-xs font-medium text-slate-500">/jam</span></p>
-            <a href="{{ route('admin.units.form') }}" class="text-blue-700 font-bold bg-blue-50 hover:bg-blue-100 px-4 py-2 rounded-xl border border-blue-200 shadow-sm transition-colors">Edit</a>
+            <a href="{{ route('admin.units.edit', $unit) }}" class="text-blue-700 font-bold bg-blue-50 hover:bg-blue-100 px-4 py-2 rounded-xl border border-blue-200 shadow-sm transition-colors">Edit</a>
         </div>
     </div>
     @endforeach
