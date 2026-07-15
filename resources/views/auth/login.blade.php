@@ -15,12 +15,19 @@
     </div>
 
     <div class="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
-        <div class="bg-white py-8 px-4 sm:px-10 rounded-[2rem] shadow-sm border border-slate-200">
-            <form class="space-y-6" action="#" method="POST" onsubmit="event.preventDefault(); window.location.href='{{ route('admin.dashboard') }}'">
-                
+        <div class="bg-white py-8 px-4 sm:px-10 rounded-[2rem] shadow-sm border-2 border-slate-100 brutal-shadow">
+            
+            @if($errors->any())
+            <div class="mb-6 bg-red-50 border-2 border-red-100 rounded-xl p-4">
+                <p class="text-sm font-bold text-red-600">{{ $errors->first() }}</p>
+            </div>
+            @endif
+
+            <form class="space-y-6" action="{{ route('login.post') }}" method="POST">
+                @csrf
                 <div>
                     <label for="email" class="block text-sm font-bold text-slate-700 mb-2">Email Address</label>
-                    <input id="email" name="email" type="email" autocomplete="email" required 
+                    <input id="email" name="email" type="email" autocomplete="email" value="{{ old('email') }}" required 
                            class="w-full px-4 py-3.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all font-semibold text-slate-900 placeholder:text-slate-400 placeholder:font-normal"
                            placeholder="admin@stikin.com">
                 </div>
@@ -34,8 +41,8 @@
 
                 <div class="flex items-center justify-between">
                     <div class="flex items-center">
-                        <input id="remember-me" name="remember-me" type="checkbox" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-slate-300 rounded">
-                        <label for="remember-me" class="ml-2 block text-sm font-medium text-slate-700">
+                        <input id="remember" name="remember" type="checkbox" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-slate-300 rounded">
+                        <label for="remember" class="ml-2 block text-sm font-medium text-slate-700">
                             Ingat saya
                         </label>
                     </div>
@@ -46,7 +53,7 @@
                 </div>
 
                 <div>
-                    <button type="submit" class="w-full flex justify-center py-3.5 px-4 border border-transparent rounded-xl shadow-sm text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 active:bg-blue-800 transition-colors">
+                    <button type="submit" class="w-full flex justify-center py-3.5 px-4 rounded-xl shadow-sm text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 active:bg-blue-800 transition-colors brutal-shadow">
                         Masuk Dashboard
                     </button>
                 </div>
