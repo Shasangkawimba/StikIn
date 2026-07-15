@@ -46,7 +46,8 @@ class CreateBookingAction
 
             // Panggil action pengiriman WhatsApp (silently continue on error for now, as per rules)
             try {
-                // SendWhatsAppNotificationAction::run($booking); // TODO: implement later
+                $waAction = app(SendWhatsAppNotificationAction::class);
+                $waAction->execute($booking);
             } catch (\Exception $e) {
                 Log::error('Failed to send WhatsApp notification for new booking: ' . $e->getMessage());
             }
