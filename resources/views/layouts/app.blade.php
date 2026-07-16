@@ -1,117 +1,149 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="scroll-smooth">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0">
-    <title>StikIn - Rental PlayStation</title>
-    
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+    <title>@yield('title', 'StikIn') - Rental PlayStation</title>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     @endif
     <style>
         body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .font-inter { font-family: 'Inter', sans-serif; }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-        
-        /* Playful Offset Shadow for Buttons/Cards */
-        .brutal-shadow {
-            box-shadow: 4px 4px 0px 0px rgba(191, 219, 254, 1);
-            transition: all 0.2s ease;
-        }
-        .brutal-shadow:hover {
-            box-shadow: 6px 6px 0px 0px rgba(96, 165, 250, 1);
-            transform: translate(-2px, -2px);
-        }
-        .brutal-shadow:active {
-            box-shadow: 0px 0px 0px 0px rgba(96, 165, 250, 1);
-            transform: translate(4px, 4px);
-        }
     </style>
 </head>
-<body class="bg-[#F8FAFC] text-[#1E293B] antialiased min-h-[100dvh] flex flex-col selection:bg-blue-200 selection:text-blue-900" x-data="{ mobileMenuOpen: false }">
+<body class="bg-[#f9f9ff] text-[#111c2d] antialiased min-h-[100dvh] flex flex-col selection:bg-[#0058be]/20 selection:text-[#0058be]" 
+      x-data="{ 
+          mobileMenuOpen: false, 
+          activeSection: '',
+          init() {
+              const observer = new IntersectionObserver((entries) => {
+                  entries.forEach(entry => {
+                      if (entry.isIntersecting) {
+                          this.activeSection = entry.target.id;
+                      }
+                  });
+              }, { rootMargin: '-20% 0px -60% 0px', threshold: 0 });
+              
+              setTimeout(() => {
+                  ['fasilitas', 'cara-booking', 'daftar-unit'].forEach(id => {
+                      const el = document.getElementById(id);
+                      if (el) observer.observe(el);
+                  });
+              }, 100);
+          }
+      }">
 
-    <!-- Unified Navigation Bar -->
-    <header class="sticky top-0 z-50 w-full bg-white/90 backdrop-blur-lg border-b-2 border-blue-100">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="h-16 sm:h-20 flex items-center justify-between">
+    <header class="sticky top-0 z-50 w-full bg-[#f9f9ff]/90 backdrop-blur-xl border-b border-[#c2c6d6]/60 transition-all">
+        <div class="max-w-[1200px] mx-auto px-5 sm:px-6 lg:px-8">
+            <div class="h-16 flex items-center justify-between relative">
                 <!-- Logo -->
-                <a href="/" class="flex items-center gap-3 group">
-                    <div class="w-11 h-11 rounded-[14px] bg-blue-500 text-white flex items-center justify-center brutal-shadow">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                    </div>
-                    <span class="text-2xl font-extrabold tracking-tight text-[#1E293B]">StikIn.</span>
-                </a>
+                <div class="flex-1 flex items-center">
+                    <a href="/" class="flex items-center gap-2.5 group w-fit">
+                        <div class="w-9 h-9 rounded-lg bg-[#0058be] text-white flex items-center justify-center shadow-[0_4px_12px_rgba(0,88,190,0.25)] group-hover:shadow-[0_4px_16px_rgba(0,88,190,0.35)] transition-shadow">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.347a1.125 1.125 0 010 1.972l-11.54 6.347a1.125 1.125 0 01-1.667-.986V5.653z"/></svg>
+                        </div>
+                        <span class="text-lg font-bold text-[#111c2d] tracking-tight">StikIn.</span>
+                    </a>
+                </div>
 
                 <!-- Desktop Nav -->
-                <nav class="hidden md:flex items-center gap-8">
+                <nav class="hidden md:flex items-center justify-center gap-1.5 font-inter">
                     @if(request()->is('admin*'))
-                        <a href="{{ route('admin.dashboard') }}" class="text-base font-bold {{ request()->routeIs('admin.dashboard') ? 'text-blue-600' : 'text-slate-500 hover:text-blue-500' }} transition-colors">Ikhtisar</a>
-                        <a href="{{ route('admin.bookings.index') }}" class="text-base font-bold {{ request()->routeIs('admin.bookings.index') ? 'text-blue-600' : 'text-slate-500 hover:text-blue-500' }} transition-colors">Kelola Booking</a>
-                        <a href="{{ route('admin.units.index') }}" class="text-base font-bold {{ request()->routeIs('admin.units.index') ? 'text-blue-600' : 'text-slate-500 hover:text-blue-500' }} transition-colors">Unit PS</a>
+                        <a href="{{ route('admin.dashboard') }}" class="px-3.5 py-2 text-sm font-semibold rounded-lg {{ request()->routeIs('admin.dashboard') ? 'text-[#0058be] bg-[#0058be]/10' : 'text-[#424754] hover:text-[#0058be] hover:bg-[#f0f3ff]' }} transition-all">Summary</a>
+                        <a href="{{ route('admin.bookings.index') }}" class="px-3.5 py-2 text-sm font-semibold rounded-lg {{ request()->routeIs('admin.bookings.index') ? 'text-[#0058be] bg-[#0058be]/10' : 'text-[#424754] hover:text-[#0058be] hover:bg-[#f0f3ff]' }} transition-all">Booking</a>
+                        <a href="{{ route('admin.units.index') }}" class="px-3.5 py-2 text-sm font-semibold rounded-lg {{ request()->routeIs('admin.units.*') ? 'text-[#0058be] bg-[#0058be]/10' : 'text-[#424754] hover:text-[#0058be] hover:bg-[#f0f3ff]' }} transition-all">Unit PS</a>
                     @else
-                        <a href="{{ route('booking.units') }}" class="text-base font-bold {{ request()->routeIs('booking.units') ? 'text-blue-600' : 'text-slate-500 hover:text-blue-500' }} transition-colors">Daftar Rental</a>
-                        <a href="#" class="text-base font-bold text-slate-500 hover:text-blue-500 transition-colors">Cara Pesan</a>
+                        @if(request()->routeIs('booking.units'))
+                            <a href="#fasilitas" :class="activeSection === 'fasilitas' ? 'text-[#0058be] bg-[#0058be]/10' : 'text-[#424754] hover:text-[#0058be] hover:bg-[#f0f3ff]'" class="px-3.5 py-2 text-sm font-semibold rounded-lg transition-all">Fasilitas</a>
+                            <a href="#cara-booking" :class="activeSection === 'cara-booking' ? 'text-[#0058be] bg-[#0058be]/10' : 'text-[#424754] hover:text-[#0058be] hover:bg-[#f0f3ff]'" class="px-3.5 py-2 text-sm font-semibold rounded-lg transition-all">Cara Booking</a>
+                            <a href="#daftar-unit" :class="activeSection === 'daftar-unit' ? 'text-[#0058be] bg-[#0058be]/10' : 'text-[#424754] hover:text-[#0058be] hover:bg-[#f0f3ff]'" class="px-3.5 py-2 text-sm font-semibold rounded-lg transition-all">Pilih Konsol</a>
+                        @else
+                            <a href="{{ route('booking.units') }}" class="px-3.5 py-2 text-sm font-semibold rounded-lg text-[#424754] hover:text-[#0058be] hover:bg-[#f0f3ff] transition-all">Daftar Rental</a>
+                        @endif
                     @endif
                 </nav>
 
                 <!-- Actions -->
-                <div class="flex items-center gap-4">
-                    @if(request()->is('admin*') && !request()->routeIs('login'))
-                        <div class="hidden sm:flex items-center gap-4 pl-6 border-l-2 border-slate-100">
-                            <span class="text-sm font-bold text-slate-500">Admin Utama</span>
-                            <a href="{{ route('login') }}" class="w-10 h-10 rounded-full bg-red-50 flex items-center justify-center text-red-500 hover:bg-red-100 transition-colors cursor-pointer" title="Keluar">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
-                            </a>
-                        </div>
-                    @else
-                        <a href="{{ route('admin.dashboard') }}" class="hidden sm:inline-flex px-6 py-3 bg-blue-50 text-blue-700 text-sm font-extrabold rounded-[14px] hover:bg-blue-100 transition-colors">
-                            Login Admin
+                <div class="flex-1 flex items-center justify-end gap-3">
+                    @if(!auth()->check() && !request()->routeIs('login'))
+                        <a href="https://wa.me/6281234567890" target="_blank" class="hidden sm:flex items-center gap-2 text-xs font-semibold text-[#111c2d] bg-white border border-[#c2c6d6] px-3.5 py-2 rounded-lg hover:bg-[#f0f3ff] hover:text-[#0058be] hover:border-[#0058be] transition-all font-inter shadow-[0_2px_4px_rgba(30,41,59,0.02)] group">
+                            <svg class="w-4 h-4 text-[#25D366] group-hover:text-[#0058be] transition-colors" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                            Hubungi Admin
                         </a>
                     @endif
-                    
+                    @if(request()->is('admin*') && !request()->routeIs('login'))
+                        <div class="hidden sm:flex items-center gap-3 pl-4 border-l border-[#c2c6d6]/60">
+                            <span class="text-xs font-semibold text-[#585f67] font-inter">Admin</span>
+                            <form action="{{ route('logout') }}" method="POST">
+                                @csrf
+                                <button type="submit" class="w-8 h-8 rounded-lg bg-white border border-[#c2c6d6] flex items-center justify-center text-[#585f67] hover:text-[#ba1a1a] hover:border-[#ba1a1a]/30 hover:bg-[#ffdad6]/50 transition-all cursor-pointer shadow-sm" title="Keluar">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9"/></svg>
+                                </button>
+                            </form>
+                        </div>
+                    @elseif(auth()->check() && !request()->routeIs('login'))
+                        <a href="{{ route('admin.dashboard') }}" class="hidden sm:inline-flex px-4 py-2 bg-[#0058be] text-white text-xs font-bold font-inter rounded-lg hover:bg-[#004395] transition-all shadow-[0_2px_4px_rgba(30,41,59,0.02)]">
+                            Admin Dashboard
+                        </a>
+                    @endif
+
                     <!-- Mobile Menu Button -->
-                    <button @click="mobileMenuOpen = !mobileMenuOpen" class="md:hidden w-12 h-12 flex items-center justify-center text-[#1E293B] bg-blue-50 rounded-xl hover:bg-blue-100 transition-colors">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" x-show="!mobileMenuOpen"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16"></path></svg>
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" x-show="mobileMenuOpen" style="display: none;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    <button @click="mobileMenuOpen = !mobileMenuOpen" class="md:hidden w-9 h-9 flex items-center justify-center text-[#424754] hover:bg-[#f0f3ff] hover:text-[#0058be] rounded-lg transition-all">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" x-show="!mobileMenuOpen"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" x-show="mobileMenuOpen" style="display: none;"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
                     </button>
                 </div>
             </div>
         </div>
-        
+
         <!-- Mobile Menu Panel -->
-        <div class="md:hidden border-t-2 border-blue-100 bg-white" x-show="mobileMenuOpen" x-collapse x-cloak>
-            <div class="px-4 pt-4 pb-6 space-y-2">
+        <div class="md:hidden border-t border-[#c2c6d6]/60 bg-[#f9f9ff]/95 backdrop-blur-xl font-inter" x-show="mobileMenuOpen" x-collapse x-cloak>
+            <div class="px-5 pt-3 pb-4 space-y-1">
                 @if(request()->is('admin*'))
-                    <a href="{{ route('admin.dashboard') }}" class="block px-4 py-3.5 rounded-xl font-bold {{ request()->routeIs('admin.dashboard') ? 'bg-blue-50 text-blue-700' : 'text-slate-600' }}">Ikhtisar Dashboard</a>
-                    <a href="{{ route('admin.bookings.index') }}" class="block px-4 py-3.5 rounded-xl font-bold {{ request()->routeIs('admin.bookings.index') ? 'bg-blue-50 text-blue-700' : 'text-slate-600' }}">Kelola Booking</a>
-                    <a href="{{ route('admin.units.index') }}" class="block px-4 py-3.5 rounded-xl font-bold {{ request()->routeIs('admin.units.index') ? 'bg-blue-50 text-blue-700' : 'text-slate-600' }}">Daftar Unit PS</a>
+                    <a href="{{ route('admin.dashboard') }}" class="block px-4 py-3 rounded-xl font-semibold text-sm {{ request()->routeIs('admin.dashboard') ? 'bg-[#0058be]/10 text-[#0058be]' : 'text-[#424754]' }}">Summary</a>
+                    <a href="{{ route('admin.bookings.index') }}" class="block px-4 py-3 rounded-xl font-semibold text-sm {{ request()->routeIs('admin.bookings.index') ? 'bg-[#0058be]/10 text-[#0058be]' : 'text-[#424754]' }}">Booking</a>
+                    <a href="{{ route('admin.units.index') }}" class="block px-4 py-3 rounded-xl font-semibold text-sm {{ request()->routeIs('admin.units.*') ? 'bg-[#0058be]/10 text-[#0058be]' : 'text-[#424754]' }}">Unit PS</a>
                     @if(!request()->routeIs('login'))
-                        <div class="border-t-2 border-slate-100 mt-4 pt-4">
-                            <a href="{{ route('login') }}" class="block px-4 py-3.5 rounded-xl font-bold text-red-600 bg-red-50 hover:bg-red-100">Keluar (Logout)</a>
+                        <div class="border-t border-[#c2c6d6]/60 mt-3 pt-3">
+                            <form action="{{ route('logout') }}" method="POST">
+                                @csrf
+                                <button type="submit" class="block w-full text-left px-4 py-3 rounded-xl font-semibold text-sm text-[#ba1a1a] hover:bg-[#ffdad6]/30">Keluar</button>
+                            </form>
                         </div>
                     @endif
                 @else
-                    <a href="{{ route('booking.units') }}" class="block px-4 py-3.5 rounded-xl font-bold {{ request()->routeIs('booking.units') ? 'bg-blue-50 text-blue-700' : 'text-slate-600' }}">Daftar Rental</a>
-                    <a href="#" class="block px-4 py-3.5 rounded-xl font-bold text-slate-600">Cara Pesan</a>
-                    <div class="border-t-2 border-slate-100 mt-4 pt-4">
-                        <a href="{{ route('admin.dashboard') }}" class="flex justify-center px-6 py-4 bg-blue-100 text-blue-800 font-extrabold rounded-xl">Login Admin</a>
-                    </div>
+                    @if(request()->routeIs('booking.units'))
+                        <a href="#fasilitas" @click="mobileMenuOpen = false" :class="activeSection === 'fasilitas' ? 'bg-[#0058be]/10 text-[#0058be]' : 'text-[#424754]'" class="block px-4 py-3 rounded-xl font-semibold text-sm">Fasilitas</a>
+                        <a href="#cara-booking" @click="mobileMenuOpen = false" :class="activeSection === 'cara-booking' ? 'bg-[#0058be]/10 text-[#0058be]' : 'text-[#424754]'" class="block px-4 py-3 rounded-xl font-semibold text-sm">Cara Booking</a>
+                        <a href="#daftar-unit" @click="mobileMenuOpen = false" :class="activeSection === 'daftar-unit' ? 'bg-[#0058be]/10 text-[#0058be]' : 'text-[#424754]'" class="block px-4 py-3 rounded-xl font-semibold text-sm">Pilih Konsol</a>
+                    @else
+                        <a href="{{ route('booking.units') }}" class="block px-4 py-3 rounded-xl font-semibold text-sm text-[#424754]">Daftar Rental</a>
+                    @endif
+                    
+                    @if(auth()->check() && !request()->routeIs('login'))
+                        <div class="border-t border-[#c2c6d6]/60 mt-3 pt-3">
+                            <a href="{{ route('admin.dashboard') }}" class="block px-4 py-3 rounded-xl font-semibold text-sm text-white bg-[#0058be] hover:bg-[#004395] text-center shadow-sm transition-all">Admin Dashboard</a>
+                        </div>
+                    @endif
                 @endif
             </div>
         </div>
     </header>
 
-    <!-- Main Content -->
-    <main class="flex-grow w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+    <main class="flex-grow w-full max-w-[1200px] mx-auto px-5 sm:px-6 lg:px-8 py-8 sm:py-12">
         @yield('content')
     </main>
-    
-    <footer class="py-10 text-center border-t-2 border-slate-100 bg-white mt-auto">
-        <p class="text-sm font-bold text-slate-400">&copy; {{ date('Y') }} StikIn Rental PlayStation.</p>
+
+    <footer class="py-10 text-center border-t border-[#c2c6d6]/40 mt-auto">
+        <p class="text-xs font-semibold text-[#585f67] font-inter">&copy; {{ date('Y') }} StikIn. All rights reserved.</p>
     </footer>
 </body>
 </html>

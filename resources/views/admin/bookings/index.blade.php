@@ -2,152 +2,136 @@
 @section('title', 'Kelola Booking')
 
 @section('content')
-<div class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
     <div>
-        <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Data Booking</h1>
-        <p class="text-sm font-medium text-slate-500 mt-1">Kelola jadwal dan konfirmasi pembayaran pelanggan.</p>
+        <h1 class="text-2xl sm:text-3xl font-bold text-[#111c2d] tracking-tight">Kelola Booking</h1>
+        <p class="text-sm text-[#585f67] mt-1 font-medium">Pantau dan kelola semua transaksi penyewaan PlayStation.</p>
     </div>
     
-    <form action="{{ route('admin.bookings.index') }}" method="GET" class="flex items-center gap-2">
-        <select name="status" onchange="this.form.submit()" class="px-4 py-2.5 rounded-xl bg-white border-2 border-slate-200 font-bold text-slate-700 text-sm outline-none focus:border-blue-500 brutal-shadow cursor-pointer">
-            <option value="all" {{ $currentStatus === 'all' ? 'selected' : '' }}>Semua Status</option>
-            <option value="PENDING_PAYMENT" {{ $currentStatus === 'PENDING_PAYMENT' ? 'selected' : '' }}>Pending Payment</option>
-            <option value="CONFIRMED" {{ $currentStatus === 'CONFIRMED' ? 'selected' : '' }}>Confirmed</option>
-            <option value="COMPLETED" {{ $currentStatus === 'COMPLETED' ? 'selected' : '' }}>Completed</option>
-            <option value="CANCELLED" {{ $currentStatus === 'CANCELLED' ? 'selected' : '' }}>Cancelled</option>
-        </select>
-    </form>
+    <div class="flex flex-wrap items-center gap-2">
+        @php
+            $statuses = [
+                '' => 'Semua',
+                'PENDING_PAYMENT' => 'Pending',
+                'CONFIRMED' => 'Confirmed',
+                'COMPLETED' => 'Selesai',
+                'CANCELLED' => 'Batal'
+            ];
+            $currentStatus = request('status', '');
+        @endphp
+        
+        @foreach($statuses as $value => $label)
+            <a href="{{ route('admin.bookings.index', $value ? ['status' => $value] : []) }}" 
+               class="px-3.5 py-1.5 rounded-lg text-xs font-bold font-inter transition-all {{ $currentStatus === $value ? 'bg-[#0058be] text-white shadow-[0_2px_8px_rgba(0,88,190,0.25)]' : 'bg-white border border-[#c2c6d6] text-[#585f67] hover:bg-[#f0f3ff] hover:text-[#0058be] hover:border-[#0058be] shadow-sm' }}">
+                {{ $label }}
+            </a>
+        @endforeach
+    </div>
 </div>
 
-@if(session('success'))
-<div class="mb-6 bg-green-50 border-2 border-green-200 rounded-xl p-4 flex items-center">
-    <svg class="w-5 h-5 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
-    <p class="text-sm font-bold text-green-700">{{ session('success') }}</p>
-</div>
-@endif
+<div class="bg-white rounded-[24px] border border-[#c2c6d6]/40 shadow-[0_4px_20px_rgba(30,41,59,0.03)] overflow-hidden">
+    
+    @if(session('success'))
+    <div class="bg-[#22C55E]/10 border-b border-[#22C55E]/20 p-4">
+        <div class="flex items-center justify-center">
+            <svg class="h-5 w-5 text-[#166534] mr-2" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <p class="text-sm font-bold text-[#166534]">{{ session('success') }}</p>
+        </div>
+    </div>
+    @endif
 
-@if(session('error'))
-<div class="mb-6 bg-red-50 border-2 border-red-200 rounded-xl p-4 flex items-center">
-    <svg class="w-5 h-5 text-red-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
-    <p class="text-sm font-bold text-red-700">{{ session('error') }}</p>
-</div>
-@endif
-
-<!-- Desktop Table View -->
-<div class="hidden md:block bg-white rounded-2xl border-2 border-slate-100 brutal-shadow overflow-hidden">
-    <div class="overflow-x-auto">
+    <div class="overflow-x-auto min-h-[400px]">
         <table class="w-full text-left border-collapse">
             <thead>
-                <tr class="bg-slate-50 border-b border-slate-200 text-slate-500 text-xs font-bold uppercase tracking-wider">
-                    <th class="px-6 py-4 whitespace-nowrap">Pelanggan</th>
-                    <th class="px-6 py-4 whitespace-nowrap">Unit & Waktu</th>
-                    <th class="px-6 py-4 whitespace-nowrap">Tagihan</th>
-                    <th class="px-6 py-4 whitespace-nowrap">Status</th>
-                    <th class="px-6 py-4 text-right whitespace-nowrap">Aksi</th>
+                <tr class="bg-[#f9f9ff] border-b border-[#c2c6d6]/40 text-[11px] uppercase tracking-widest font-bold text-[#585f67] font-inter">
+                    <th class="py-4 px-6 whitespace-nowrap">ID / Dibuat</th>
+                    <th class="py-4 px-6 whitespace-nowrap">Pelanggan</th>
+                    <th class="py-4 px-6 whitespace-nowrap">Jadwal & Unit</th>
+                    <th class="py-4 px-6 whitespace-nowrap">Total</th>
+                    <th class="py-4 px-6 whitespace-nowrap text-center">Status</th>
+                    <th class="py-4 px-6 whitespace-nowrap text-right">Aksi</th>
                 </tr>
             </thead>
-            <tbody class="divide-y divide-slate-100 text-sm">
-                @foreach($bookings as $booking)
-                <tr class="hover:bg-slate-50/80 transition-colors group">
-                    <td class="px-6 py-5 whitespace-nowrap">
-                        <div class="font-bold text-slate-900 text-base">{{ $booking->customer_name }}</div>
-                        <div class="text-slate-500 font-medium mt-0.5 flex items-center">
-                            <svg class="w-3.5 h-3.5 mr-1.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+            <tbody class="divide-y divide-[#c2c6d6]/40">
+                @forelse($bookings as $booking)
+                <tr class="hover:bg-[#f0f3ff]/50 transition-colors group">
+                    <td class="py-4 px-6 whitespace-nowrap">
+                        <p class="font-bold text-[#111c2d] font-inter">#{{ str_pad($booking->id, 5, '0', STR_PAD_LEFT) }}</p>
+                        <p class="text-xs text-[#585f67] mt-0.5 font-medium">{{ $booking->created_at->format('d/m/Y H:i') }}</p>
+                    </td>
+                    <td class="py-4 px-6 whitespace-nowrap">
+                        <p class="font-bold text-[#111c2d]">{{ $booking->customer_name }}</p>
+                        <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $booking->customer_whatsapp) }}" target="_blank" class="inline-flex items-center gap-1 text-xs text-[#0058be] hover:text-[#004395] font-inter font-semibold mt-0.5 transition-colors">
+                            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.099.824z"/></svg>
                             {{ $booking->customer_whatsapp }}
-                        </div>
+                        </a>
                     </td>
-                    <td class="px-6 py-5 whitespace-nowrap">
-                        <div class="font-bold text-slate-900 text-base">{{ $booking->psUnit->name }}</div>
-                        <div class="text-slate-500 font-medium mt-0.5 flex items-center">
-                            <svg class="w-4 h-4 mr-1.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-                            {{ \Carbon\Carbon::parse($booking->date)->format('d M') }}, {{ \Carbon\Carbon::parse($booking->start_time)->format('H:i') }}
-                            <span class="text-slate-300 mx-2">|</span> 
-                            <svg class="w-4 h-4 mr-1 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                            {{ $booking->duration_hours }} Jam
-                        </div>
+                    <td class="py-4 px-6 whitespace-nowrap">
+                        <p class="font-bold text-[#111c2d]">{{ $booking->psUnit->name }} <span class="text-[#585f67] font-normal text-xs ml-1">({{ $booking->duration_hours }} Jam)</span></p>
+                        <p class="text-xs font-semibold text-[#0058be] mt-0.5 font-inter">
+                            {{ \Carbon\Carbon::parse($booking->date)->format('d M Y') }}, {{ \Carbon\Carbon::parse($booking->start_time)->format('H:i') }}
+                        </p>
                     </td>
-                    <td class="px-6 py-5 font-extrabold text-slate-900 text-base whitespace-nowrap">
-                        Rp{{ number_format($booking->total_price, 0, ',', '.') }}
+                    <td class="py-4 px-6 whitespace-nowrap">
+                        <p class="font-bold text-[#111c2d] font-inter">Rp{{ number_format($booking->total_price, 0, ',', '.') }}</p>
                     </td>
-                    <td class="px-6 py-5 whitespace-nowrap">
-                        <x-status-badge :status="$booking->status->value" />
+                    <td class="py-4 px-6 whitespace-nowrap text-center">
+                        <x-status-badge :status="$booking->status" />
                     </td>
-                    <td class="px-6 py-5 text-right space-x-2 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">
-                        @if($booking->status->value === 'PENDING_PAYMENT')
-                            <div class="inline-flex gap-2">
-                                <form action="{{ route('admin.bookings.confirm', $booking) }}" method="POST">
+                    <td class="py-4 px-6 whitespace-nowrap text-right">
+                        <div class="flex items-center justify-end gap-2">
+                            @if($booking->status->value === 'PENDING_PAYMENT')
+                                <form action="{{ route('admin.bookings.confirm', $booking) }}" method="POST" class="inline">
                                     @csrf
-                                    <button class="text-green-700 font-bold hover:bg-green-100 bg-green-50 px-4 py-2 rounded-xl transition-colors border border-green-200 shadow-sm">Konfirmasi</button>
+                                    <button type="submit" class="p-2 bg-[#22C55E]/10 text-[#166534] rounded-lg hover:bg-[#22C55E]/20 transition-colors border border-[#22C55E]/20" title="Konfirmasi Pembayaran">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                                    </button>
                                 </form>
-                                <form action="{{ route('admin.bookings.cancel', $booking) }}" method="POST" onsubmit="return confirm('Yakin ingin membatalkan booking ini?');">
+                            @endif
+
+                            @if($booking->status->value === 'CONFIRMED')
+                                <form action="{{ route('admin.bookings.complete', $booking) }}" method="POST" class="inline">
                                     @csrf
-                                    <button class="text-red-700 font-bold hover:bg-red-100 bg-red-50 px-4 py-2 rounded-xl transition-colors border border-red-200 shadow-sm">Batal</button>
+                                    <button type="submit" class="p-2 bg-[#64748B]/10 text-[#334155] rounded-lg hover:bg-[#64748B]/20 transition-colors border border-[#64748B]/20" title="Tandai Selesai Main">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                    </button>
                                 </form>
-                            </div>
-                        @elseif($booking->status->value === 'CONFIRMED')
-                            <form action="{{ route('admin.bookings.complete', $booking) }}" method="POST" class="inline-block">
-                                @csrf
-                                <button class="text-blue-700 font-bold hover:bg-blue-100 bg-blue-50 px-4 py-2 rounded-xl transition-colors border border-blue-200 shadow-sm">Selesai</button>
-                            </form>
-                        @endif
+                            @endif
+
+                            @if(in_array($booking->status->value, ['PENDING_PAYMENT', 'CONFIRMED']))
+                                <form action="{{ route('admin.bookings.cancel', $booking) }}" method="POST" class="inline" onsubmit="return confirm('Yakin ingin membatalkan booking ini?');">
+                                    @csrf
+                                    <button type="submit" class="p-2 bg-[#EF4444]/10 text-[#991B1B] rounded-lg hover:bg-[#EF4444]/20 transition-colors border border-[#EF4444]/20" title="Batalkan Booking">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                                    </button>
+                                </form>
+                            @endif
+                            
+                            @if(in_array($booking->status->value, ['COMPLETED', 'CANCELLED']))
+                                <span class="text-[11px] font-bold text-[#c2c6d6] uppercase tracking-widest font-inter">—</span>
+                            @endif
+                        </div>
                     </td>
                 </tr>
-                @endforeach
+                @empty
+                <tr>
+                    <td colspan="6" class="py-16 px-6 text-center text-[#585f67]">
+                        <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-[#f0f3ff] mb-4">
+                            <svg class="w-8 h-8 text-[#0058be]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        </div>
+                        <p class="font-bold text-[#111c2d] mb-1">Tidak ada data</p>
+                        <p class="font-medium text-sm">Tidak ditemukan data booking dengan status tersebut.</p>
+                    </td>
+                </tr>
+                @endforelse
             </tbody>
         </table>
     </div>
-</div>
-
-<!-- Mobile Card View -->
-<div class="md:hidden space-y-4">
-    @foreach($bookings as $booking)
-    <div class="bg-white rounded-2xl border-2 border-slate-100 brutal-shadow p-5 space-y-4">
-        <div class="flex justify-between items-start">
-            <div>
-                <h3 class="font-bold text-slate-900 text-lg">{{ $booking->customer_name }}</h3>
-                <p class="text-slate-500 font-medium text-sm mt-0.5 flex items-center">
-                    <svg class="w-3.5 h-3.5 mr-1.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
-                    {{ $booking->customer_whatsapp }}
-                </p>
-            </div>
-            <x-status-badge :status="$booking->status->value" />
-        </div>
-        
-        <div class="bg-slate-50 rounded-xl p-4 border border-slate-100">
-            <p class="font-bold text-slate-900">{{ $booking->psUnit->name }}</p>
-            <div class="text-slate-500 font-medium text-sm mt-1 space-y-1">
-                <div class="flex items-center">
-                    <svg class="w-4 h-4 mr-2 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-                    {{ \Carbon\Carbon::parse($booking->date)->format('d M Y') }}, {{ \Carbon\Carbon::parse($booking->start_time)->format('H:i') }}
-                </div>
-                <div class="flex items-center">
-                    <svg class="w-4 h-4 mr-2 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                    {{ $booking->duration_hours }} Jam
-                </div>
-            </div>
-            <p class="font-extrabold text-slate-900 mt-3 pt-3 border-t border-slate-200 border-dashed text-lg">Rp{{ number_format($booking->total_price, 0, ',', '.') }}</p>
-        </div>
-        
-        @if(in_array($booking->status->value, ['PENDING_PAYMENT', 'CONFIRMED']))
-        <div class="flex gap-2 pt-1">
-            @if($booking->status->value === 'PENDING_PAYMENT')
-                <form action="{{ route('admin.bookings.confirm', $booking) }}" method="POST" class="flex-1">
-                    @csrf
-                    <button class="w-full text-green-700 font-bold bg-green-50 py-3 rounded-xl border border-green-200 shadow-sm active:bg-green-100">Konfirmasi</button>
-                </form>
-                <form action="{{ route('admin.bookings.cancel', $booking) }}" method="POST" class="flex-1" onsubmit="return confirm('Yakin ingin membatalkan?');">
-                    @csrf
-                    <button class="w-full text-red-700 font-bold bg-red-50 py-3 rounded-xl border border-red-200 shadow-sm active:bg-red-100">Batal</button>
-                </form>
-            @elseif($booking->status->value === 'CONFIRMED')
-                <form action="{{ route('admin.bookings.complete', $booking) }}" method="POST" class="w-full">
-                    @csrf
-                    <button class="w-full text-blue-700 font-bold bg-blue-50 py-3 rounded-xl border border-blue-200 shadow-sm active:bg-blue-100">Selesai</button>
-                </form>
-            @endif
-        </div>
-        @endif
+    
+    @if($bookings->hasPages())
+    <div class="p-4 border-t border-[#c2c6d6]/40 bg-white">
+        {{ $bookings->links() }}
     </div>
-    @endforeach
+    @endif
 </div>
 @endsection

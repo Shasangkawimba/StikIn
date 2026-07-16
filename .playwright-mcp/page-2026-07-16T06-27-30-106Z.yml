@@ -1,0 +1,113 @@
+- generic [active] [ref=f4e1]:
+  - banner [ref=f4e2]:
+    - generic [ref=f4e4]:
+      - link " StikIn." [ref=f4e5] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f4e6]: 
+        - generic [ref=f4e8]: StikIn.
+      - navigation [ref=f4e9]:
+        - link "Ikhtisar" [ref=f4e10] [cursor=pointer]:
+          - /url: http://localhost:8000/admin
+        - link "Kelola Booking" [ref=f4e11] [cursor=pointer]:
+          - /url: http://localhost:8000/admin/bookings
+        - link "Unit PS" [ref=f4e12] [cursor=pointer]:
+          - /url: http://localhost:8000/admin/units
+      - generic [ref=f4e13]:
+        - generic [ref=f4e14]:
+          - generic [ref=f4e15]: Admin Utama
+          - link "" [ref=f4e16] [cursor=pointer]:
+            - /url: http://localhost:8000/login
+        - text:  
+  - main [ref=f4e18]:
+    - generic [ref=f4e19]:
+      - generic [ref=f4e20]:
+        - heading "Data Booking" [level=1] [ref=f4e21]
+        - paragraph [ref=f4e22]: Kelola jadwal dan konfirmasi pembayaran pelanggan.
+      - combobox [ref=f4e24] [cursor=pointer]:
+        - option "Semua Status" [selected]
+        - option "Pending Payment"
+        - option "Confirmed"
+        - option "Completed"
+        - option "Cancelled"
+    - table [ref=f4e27]:
+      - rowgroup [ref=f4e28]:
+        - row [ref=f4e29]:
+          - columnheader "Pelanggan" [ref=f4e30]
+          - columnheader "Unit & Waktu" [ref=f4e31]
+          - columnheader "Tagihan" [ref=f4e32]
+          - columnheader "Status" [ref=f4e33]
+          - columnheader "Aksi" [ref=f4e34]
+      - rowgroup [ref=f4e35]:
+        - row [ref=f4e36]:
+          - cell "Susanti tid 082210864720" [ref=f4e37]:
+            - generic [ref=f4e38]: Susanti tid
+            - generic [ref=f4e39]: "082210864720"
+          - cell "PS4 Slim - Unit 1 15 Jul, 21:00 | 1 Jam" [ref=f4e42]:
+            - generic [ref=f4e43]: PS4 Slim - Unit 1
+            - generic [ref=f4e44]:
+              - text: 15 Jul, 21:00
+              - generic [ref=f4e47]: "|"
+              - text: 1 Jam
+          - cell "Rp15.000" [ref=f4e50]
+          - cell "Completed" [ref=f4e51]
+          - cell "Selesai/Batal" [ref=f4e53]
+        - row [ref=f4e54]:
+          - cell "Deni 08444444444" [ref=f4e55]:
+            - generic [ref=f4e56]: Deni
+            - generic [ref=f4e57]: "08444444444"
+          - cell "PS4 Slim - Unit 1 15 Jul, 20:00 | 2 Jam" [ref=f4e60]:
+            - generic [ref=f4e61]: PS4 Slim - Unit 1
+            - generic [ref=f4e62]:
+              - text: 15 Jul, 20:00
+              - generic [ref=f4e65]: "|"
+              - text: 2 Jam
+          - cell "Rp30.000" [ref=f4e68]
+          - cell "Cancelled" [ref=f4e69]
+          - cell "Selesai/Batal" [ref=f4e71]
+        - row [ref=f4e72]:
+          - cell "Citra 08333333333" [ref=f4e73]:
+            - generic [ref=f4e74]: Citra
+            - generic [ref=f4e75]: "08333333333"
+          - cell "PS5 - Unit 2 15 Jul, 18:00 | 1 Jam" [ref=f4e78]:
+            - generic [ref=f4e79]: PS5 - Unit 2
+            - generic [ref=f4e80]:
+              - text: 15 Jul, 18:00
+              - generic [ref=f4e83]: "|"
+              - text: 1 Jam
+          - cell "Rp25.000" [ref=f4e86]
+          - cell "Completed" [ref=f4e87]
+          - cell "Selesai/Batal" [ref=f4e89]
+        - row [ref=f4e90]:
+          - cell "Andi 08222222222" [ref=f4e91]:
+            - generic [ref=f4e92]: Andi
+            - generic [ref=f4e93]: "08222222222"
+          - cell "PS4 Slim - Unit 1 15 Jul, 15:00 | 3 Jam" [ref=f4e96]:
+            - generic [ref=f4e97]: PS4 Slim - Unit 1
+            - generic [ref=f4e98]:
+              - text: 15 Jul, 15:00
+              - generic [ref=f4e101]: "|"
+              - text: 3 Jam
+          - cell "Rp45.000" [ref=f4e104]
+          - cell "Pending Payment" [ref=f4e105]
+          - cell [ref=f4e107]:
+            - generic [ref=f4e108]:
+              - button "Konfirmasi" [ref=f4e110]
+              - button "Batal" [ref=f4e112]
+        - row [ref=f4e113]:
+          - cell "Budi 08111111111" [ref=f4e114]:
+            - generic [ref=f4e115]: Budi
+            - generic [ref=f4e116]: "08111111111"
+          - cell "PS5 - Unit 2 15 Jul, 13:00 | 2 Jam" [ref=f4e119]:
+            - generic [ref=f4e120]: PS5 - Unit 2
+            - generic [ref=f4e121]:
+              - text: 15 Jul, 13:00
+              - generic [ref=f4e124]: "|"
+              - text: 2 Jam
+          - cell "Rp50.000" [ref=f4e127]
+          - cell "Confirmed" [ref=f4e128]
+          - cell [ref=f4e130]:
+            - button "Selesai" [ref=f4e132]
+  - contentinfo [ref=f4e133]:
+    - generic [ref=f4e134]:
+      - generic [ref=f4e135]: 
+      - paragraph [ref=f4e136]: © 2026 StikIn. All rights reserved.

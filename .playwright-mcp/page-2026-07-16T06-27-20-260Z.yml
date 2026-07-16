@@ -1,0 +1,40 @@
+- generic [active] [ref=f3e1]:
+  - banner [ref=f3e2]:
+    - generic [ref=f3e4]:
+      - link " StikIn." [ref=f3e5] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f3e6]: 
+        - generic [ref=f3e8]: StikIn.
+      - navigation [ref=f3e9]:
+        - link "Ikhtisar" [ref=f3e10] [cursor=pointer]:
+          - /url: http://localhost:8000/admin
+        - link "Kelola Booking" [ref=f3e11] [cursor=pointer]:
+          - /url: http://localhost:8000/admin/bookings
+        - link "Unit PS" [ref=f3e12] [cursor=pointer]:
+          - /url: http://localhost:8000/admin/units
+      - generic [ref=f3e13]:
+        - generic [ref=f3e14]:
+          - generic [ref=f3e15]: Admin Utama
+          - link "" [ref=f3e16] [cursor=pointer]:
+            - /url: http://localhost:8000/login
+        - text:  
+  - main [ref=f3e18]:
+    - generic [ref=f3e19]:
+      - heading "Halo, Admin! 👋" [level=1] [ref=f3e20]
+      - paragraph [ref=f3e21]: Berikut ringkasan bisnis rental PlayStation Anda hari ini.
+    - generic [ref=f3e22]:
+      - generic [ref=f3e23]:
+        - paragraph [ref=f3e27]: Total Booking
+        - paragraph [ref=f3e28]: "5"
+      - generic [ref=f3e29]:
+        - paragraph [ref=f3e33]: Menunggu Konfirmasi
+        - paragraph [ref=f3e34]: "1"
+        - link "Review" [ref=f3e35] [cursor=pointer]:
+          - /url: http://localhost:8000/admin/bookings
+      - generic [ref=f3e38]:
+        - paragraph [ref=f3e42]: Unit Aktif
+        - paragraph [ref=f3e43]: "2"
+  - contentinfo [ref=f3e44]:
+    - generic [ref=f3e45]:
+      - generic [ref=f3e46]: 
+      - paragraph [ref=f3e47]: © 2026 StikIn. All rights reserved.

@@ -1,0 +1,90 @@
+- generic [active] [ref=f19e1]:
+  - banner [ref=f19e2]:
+    - generic [ref=f19e4]:
+      - link "StikIn." [ref=f19e6] [cursor=pointer]:
+        - /url: /
+      - navigation [ref=f19e11]:
+        - link "Fasilitas" [ref=f19e12] [cursor=pointer]:
+          - /url: "#fasilitas"
+        - link "Cara Booking" [ref=f19e13] [cursor=pointer]:
+          - /url: "#cara-booking"
+        - link "Pilih Konsol" [ref=f19e14] [cursor=pointer]:
+          - /url: "#daftar-unit"
+      - link "Admin Dashboard" [ref=f19e16] [cursor=pointer]:
+        - /url: http://localhost:8000/admin
+  - main [ref=f19e17]:
+    - generic [ref=f19e18]:
+      - generic [ref=f19e19]: Buka Setiap Hari 10:00 - 22:00
+      - heading "Main PS Tanpa Drama Rebutan." [level=1] [ref=f19e23]
+      - paragraph [ref=f19e24]: Pilih konsol favoritmu, cek jadwal kosong real-time, dan booking langsung dari HP.
+    - generic [ref=f19e26]:
+      - generic [ref=f19e28]:
+        - generic [ref=f19e29]: Koleksi Terkini
+        - heading "Game Selalu Update" [level=3] [ref=f19e30]
+        - paragraph [ref=f19e31]: EA FC 24, Tekken 8, dan rilisan terbaru siap dimainkan hari ini.
+      - generic [ref=f19e36]:
+        - heading "No Stick Drifting" [level=3] [ref=f19e40]
+        - paragraph [ref=f19e41]: Stik selalu diservis rutin. Mabar makin presisi.
+      - generic [ref=f19e42]:
+        - heading "Ruangan AC" [level=3] [ref=f19e46]
+        - paragraph [ref=f19e47]: Sejuk maksimal, main berjam-jam tetep pw.
+      - generic [ref=f19e48]:
+        - generic [ref=f19e49]:
+          - heading "Lapar pas lagi asyik main?" [level=3] [ref=f19e50]
+          - paragraph [ref=f19e51]: Ada snack dan kopi yang siap diantar langsung ke mejamu.
+        - link "Lihat Menu di WA" [ref=f19e53] [cursor=pointer]:
+          - /url: https://wa.me/6281234567890
+    - generic [ref=f19e56]:
+      - generic [ref=f19e57]:
+        - heading "Gak Perlu Ribet." [level=2] [ref=f19e58]
+        - paragraph [ref=f19e59]: Booking online 100%, dari HP langsung mabar.
+      - generic [ref=f19e60]:
+        - generic [ref=f19e61]:
+          - generic [ref=f19e62]: "1"
+          - generic [ref=f19e63]:
+            - heading "Pilih Konsol" [level=3] [ref=f19e67]
+            - paragraph [ref=f19e68]: Cek ketersediaan PS4 atau PS5 dan jadwal kosong secara real-time.
+        - generic [ref=f19e69]:
+          - generic [ref=f19e70]: "2"
+          - generic [ref=f19e71]:
+            - heading "Isi Data" [level=3] [ref=f19e75]
+            - paragraph [ref=f19e76]: Masukkan nama dan WhatsApp. Tanpa perlu ribet bikin akun.
+        - generic [ref=f19e77]:
+          - generic [ref=f19e78]: "3"
+          - generic [ref=f19e79]:
+            - heading "Bayar & Main" [level=3] [ref=f19e83]
+            - paragraph [ref=f19e84]: Transfer sesuai tagihan, kirim bukti ke WA, dan unit langsung diamankan.
+    - generic [ref=f19e85]:
+      - generic [ref=f19e86]:
+        - heading "Pilih Konsol & Main." [level=2] [ref=f19e87]
+        - paragraph [ref=f19e88]: Cek jadwal real-time dan langsung amankan slotmu sekarang.
+      - generic [ref=f19e89]:
+        - link "PS4 Tersedia PS4 Slim - Unit 1 Per jam Rp15.000" [ref=f19e90] [cursor=pointer]:
+          - /url: http://localhost:8000/schedule/1
+          - generic [ref=f19e91]:
+            - generic [ref=f19e92]: PS4
+            - generic [ref=f19e93]: Tersedia
+          - heading "PS4 Slim - Unit 1" [level=3] [ref=f19e98]
+          - generic [ref=f19e100]:
+            - paragraph [ref=f19e101]: Per jam
+            - paragraph [ref=f19e102]: Rp15.000
+        - link "PS5 Tersedia PS5 - Unit 2 Per jam Rp25.000" [ref=f19e106] [cursor=pointer]:
+          - /url: http://localhost:8000/schedule/2
+          - generic [ref=f19e107]:
+            - generic [ref=f19e108]: PS5
+            - generic [ref=f19e109]: Tersedia
+          - heading "PS5 - Unit 2" [level=3] [ref=f19e114]
+          - generic [ref=f19e116]:
+            - paragraph [ref=f19e117]: Per jam
+            - paragraph [ref=f19e118]: Rp25.000
+        - link "PS3 Tersedia PS4 Fat - Unit 3 Per jam Rp10.000" [ref=f19e122] [cursor=pointer]:
+          - /url: http://localhost:8000/schedule/3
+          - generic [ref=f19e123]:
+            - generic [ref=f19e124]: PS3
+            - generic [ref=f19e125]: Tersedia
+          - heading "PS4 Fat - Unit 3" [level=3] [ref=f19e130]
+          - generic [ref=f19e132]:
+            - paragraph [ref=f19e133]: Per jam
+            - paragraph [ref=f19e134]: Rp10.000
+  - contentinfo [ref=f19e138]:
+    - paragraph [ref=f19e139]: © 2026 StikIn. All rights reserved.

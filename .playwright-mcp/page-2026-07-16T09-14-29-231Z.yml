@@ -1,0 +1,33 @@
+- generic [active] [ref=f13e1]:
+  - banner [ref=f13e2]:
+    - generic [ref=f13e4]:
+      - link "StikIn." [ref=f13e5] [cursor=pointer]:
+        - /url: /
+      - navigation [ref=f13e10]:
+        - link "Daftar Rental" [ref=f13e11] [cursor=pointer]:
+          - /url: http://localhost:8000
+      - link "Login Admin" [ref=f13e13] [cursor=pointer]:
+        - /url: http://localhost:8000/admin
+  - main [ref=f13e14]:
+    - link "Kembali ke Daftar Unit" [ref=f13e16] [cursor=pointer]:
+      - /url: http://localhost:8000
+    - generic [ref=f13e19]:
+      - generic [ref=f13e21]:
+        - generic [ref=f13e22]:
+          - generic [ref=f13e23]: PS4
+          - heading "PS4 Slim - Unit 1" [level=1] [ref=f13e24]
+          - paragraph [ref=f13e25]: Rp15.000 /jam
+        - generic [ref=f13e26]:
+          - generic [ref=f13e27]: Tersedia
+          - generic [ref=f13e30]: Terisi
+      - generic [ref=f13e33]:
+        - paragraph [ref=f13e39]: Memuat jadwal...
+        - generic [ref=f13e40]:
+          - button [ref=f13e41]
+          - generic [ref=f13e44]:
+            - textbox "Pilih Tanggal" [ref=f13e45] [cursor=pointer]: 2026-07-16
+            - generic [ref=f13e46]: Kamis, 16 Juli 2026
+            - paragraph [ref=f13e50]: Pilih jam mulai bermain
+          - button [ref=f13e51]
+  - contentinfo [ref=f13e54]:
+    - paragraph [ref=f13e55]: © 2026 StikIn. All rights reserved.

@@ -1,95 +1,84 @@
 @extends('layouts.app')
+@section('title', 'E-Tiket Booking #' . str_pad($booking->id, 5, '0', STR_PAD_LEFT))
 
 @section('content')
-<div class="max-w-xl mx-auto mt-4 sm:mt-8 mb-12">
-    <!-- Success Header -->
-    <div class="text-center mb-8">
-        <div class="inline-flex items-center justify-center w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-green-100 text-green-500 mb-4 sm:mb-6 brutal-shadow">
-            <svg class="w-8 h-8 sm:w-10 sm:h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+<div class="max-w-md mx-auto">
+    <!-- Success Banner -->
+    <div class="mb-6 flex flex-col items-center text-center">
+        <div class="w-16 h-16 bg-[#0058be]/10 text-[#0058be] rounded-full flex items-center justify-center mb-4">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
         </div>
-        <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#1E293B] tracking-tight mb-2 sm:mb-3">Booking Berhasil!</h1>
-        <p class="text-sm sm:text-base text-slate-500 font-medium px-4">Tinggal satu langkah lagi, selesaikan pembayaran untuk mengunci jadwalmu.</p>
+        <h1 class="text-2xl font-bold text-[#111c2d] tracking-tight">Booking Berhasil!</h1>
+        <p class="text-[#585f67] mt-2 font-medium">Selesaikan pembayaran untuk mengamankan slot kamu.</p>
     </div>
 
     <!-- Ticket Card -->
-    <div class="bg-white rounded-[24px] border-2 border-slate-100 overflow-hidden brutal-shadow relative">
-        
-        <!-- Ticket cutouts on the side -->
-        <div class="absolute left-[-16px] top-[140px] w-8 h-8 bg-[#F8FAFC] rounded-full border-r-2 border-slate-100 z-10"></div>
-        <div class="absolute right-[-16px] top-[140px] w-8 h-8 bg-[#F8FAFC] rounded-full border-l-2 border-slate-100 z-10"></div>
-
-        <!-- Ticket Header -->
-        <div class="bg-blue-50/50 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b-[3px] border-dashed border-slate-200">
-            <div>
-                <p class="text-[11px] font-extrabold tracking-widest text-slate-400 uppercase mb-1">ID Booking</p>
-                <p class="text-base sm:text-lg font-mono font-extrabold text-[#1E293B]">#STK-{{ str_pad($booking->id, 5, '0', STR_PAD_LEFT) }}</p>
+    <div class="bg-white rounded-[24px] shadow-[0_4px_20px_rgba(30,41,59,0.03)] border border-[#c2c6d6]/40 overflow-hidden relative">
+        <div class="p-8 pb-6 border-b border-dashed border-[#c2c6d6]/60">
+            <div class="flex justify-between items-start mb-6">
+                <div>
+                    <p class="text-[11px] text-[#585f67] uppercase tracking-widest font-bold mb-1 font-inter">No. Booking</p>
+                    <p class="font-bold text-[#111c2d] font-inter">#{{ str_pad($booking->id, 5, '0', STR_PAD_LEFT) }}</p>
+                </div>
+                <x-status-badge :status="$booking->status" />
             </div>
-            <div>
-                <p class="text-[11px] font-extrabold tracking-widest text-slate-400 uppercase mb-1 sm:text-right">Status</p>
-                <div class="inline-flex px-3 py-1 rounded-full bg-amber-100 text-amber-700 text-xs font-extrabold uppercase tracking-wide">
-                    {{ str_replace('_', ' ', $booking->status->value) }}
+
+            <div class="mb-4">
+                <h2 class="text-xl font-bold text-[#111c2d] tracking-tight">{{ $booking->psUnit->name }}</h2>
+                <span class="inline-block mt-2 px-2 py-0.5 rounded text-[11px] font-bold uppercase tracking-widest bg-[#f0f3ff] text-[#0058be] font-inter">{{ $booking->psUnit->type }}</span>
+            </div>
+            
+            <div class="space-y-4 pt-4 border-t border-[#f2f4f6]">
+                <div class="flex justify-between items-center">
+                    <p class="text-[13px] text-[#585f67] font-medium">Atas Nama</p>
+                    <p class="font-semibold text-[#111c2d] text-right">{{ $booking->customer_name }}</p>
+                </div>
+                <div class="flex justify-between items-center">
+                    <p class="text-[13px] text-[#585f67] font-medium">Jadwal Main</p>
+                    <div class="text-right">
+                        <p class="font-semibold text-[#111c2d] font-inter">{{ \Carbon\Carbon::parse($booking->date)->format('d M Y') }}</p>
+                        <p class="text-sm text-[#0058be] font-bold font-inter mt-0.5">{{ \Carbon\Carbon::parse($booking->start_time)->format('H:i') }} WIB</p>
+                    </div>
+                </div>
+                <div class="flex justify-between items-center">
+                    <p class="text-[13px] text-[#585f67] font-medium">Durasi</p>
+                    <p class="font-semibold text-[#111c2d] font-inter">{{ $booking->duration_hours }} Jam</p>
                 </div>
             </div>
         </div>
 
-        <!-- Ticket Body -->
-        <div class="p-6 sm:p-8 space-y-6">
-            <div class="grid grid-cols-2 gap-y-6 gap-x-4">
-                <div>
-                    <span class="block text-xs sm:text-sm font-extrabold text-slate-400 uppercase tracking-wide mb-1">Unit</span>
-                    <span class="block font-extrabold text-[#1E293B] text-base sm:text-lg">{{ $booking->psUnit->name }}</span>
-                </div>
-                <div>
-                    <span class="block text-xs sm:text-sm font-extrabold text-slate-400 uppercase tracking-wide mb-1">Durasi</span>
-                    <span class="block font-extrabold text-[#1E293B] text-base sm:text-lg">{{ $booking->duration_hours }} Jam</span>
+        <div class="p-8 pt-6 bg-[#f9f9ff]">
+            <div class="flex justify-between items-center mb-6">
+                <p class="text-[13px] font-bold text-[#585f67] uppercase tracking-widest font-inter">Total Harga</p>
+                <p class="text-2xl font-bold text-[#0058be] font-inter tracking-tight">Rp{{ number_format($booking->total_price, 0, ',', '.') }}</p>
+            </div>
+
+            @if($booking->status->value === 'PENDING_PAYMENT')
+            <div class="bg-white rounded-xl border border-[#c2c6d6] p-4 text-center">
+                <p class="text-xs text-[#585f67] mb-2 font-medium">Transfer ke rekening BCA:</p>
+                
+                <div class="flex items-center justify-center gap-2 mb-2 group relative" x-data="{ copied: false }">
+                    <p class="font-mono font-bold text-lg text-[#111c2d] tracking-widest" id="bank-account">8273645192</p>
+                    <button @click="navigator.clipboard.writeText('8273645192'); copied = true; setTimeout(() => copied = false, 2000)" class="text-[#0058be] p-1.5 hover:bg-[#f0f3ff] rounded-md transition-colors" title="Salin Rekening">
+                        <svg x-show="!copied" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 01-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 011.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 00-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 01-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 00-3.375-3.375h-1.5a1.125 1.125 0 01-1.125-1.125v-1.5a3.375 3.375 0 00-3.375-3.375H9.75"/></svg>
+                        <svg x-show="copied" style="display: none;" class="w-4 h-4 text-[#22C55E]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                    </button>
                 </div>
                 
-                <div class="col-span-2 bg-blue-50 rounded-2xl p-4 sm:p-5 flex items-center border-2 border-blue-100">
-                    <div class="w-12 h-12 rounded-xl bg-white text-blue-600 flex items-center justify-center mr-4 shrink-0 brutal-shadow">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-                    </div>
-                    <div>
-                        <span class="block text-[11px] font-extrabold uppercase tracking-widest text-blue-500 mb-1">Jadwal Bermain</span>
-                        <span class="block font-extrabold text-blue-900 text-sm sm:text-base">{{ \Carbon\Carbon::parse($booking->date)->translatedFormat('l, d M Y') }} &middot; {{ \Carbon\Carbon::parse($booking->start_time)->format('H:i') }}</span>
-                    </div>
-                </div>
-
-                <div class="col-span-2 pt-6 border-t-2 border-slate-100 flex flex-col sm:flex-row sm:justify-between sm:items-end gap-2">
-                    <div>
-                        <span class="block text-sm font-extrabold text-slate-400 mb-1 uppercase tracking-wide">Total Tagihan</span>
-                        <span class="block text-xs font-bold text-slate-400">Harga x {{ $booking->duration_hours }} jam</span>
-                    </div>
-                    <span class="text-2xl sm:text-4xl font-extrabold text-[#1E293B] tracking-tight">Rp{{ number_format($booking->total_price, 0, ',', '.') }}</span>
+                <p class="text-[11px] font-bold text-[#111c2d] uppercase tracking-widest font-inter">a.n. StikIn Playstation</p>
+                <div class="mt-4 pt-4 border-t border-[#f2f4f6]">
+                    <a href="https://wa.me/6281234567890" target="_blank" class="w-full inline-flex items-center justify-center py-2.5 px-4 bg-[#22C55E]/10 text-[#166534] font-bold rounded-lg hover:bg-[#22C55E]/20 transition-all font-inter text-xs border border-[#22C55E]/20">
+                        <svg class="w-4 h-4 mr-1.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.099.824z"/></svg>
+                        Kirim Bukti Transfer
+                    </a>
                 </div>
             </div>
-        </div>
-
-        <!-- Payment Instructions -->
-        <div class="bg-[#1E293B] p-6 sm:p-8 text-white">
-            <h3 class="font-extrabold text-lg mb-2 flex items-center">
-                <svg class="w-5 h-5 mr-2 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
-                Instruksi Pembayaran
-            </h3>
-            <p class="text-slate-300 text-sm mb-6 font-medium leading-relaxed">Transfer sesuai nominal di atas ke rekening BCA kami. Jadwal akan dikonfirmasi otomatis setelah admin memverifikasi mutasi.</p>
-            
-            <div class="bg-slate-800 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-slate-700 shadow-inner">
-                <div>
-                    <p class="text-xs font-extrabold tracking-widest text-slate-400 uppercase mb-1">Bank BCA</p>
-                    <p class="font-mono text-2xl font-extrabold tracking-widest text-white">1234 567 890</p>
-                    <p class="text-sm font-bold text-slate-400 mt-1">a.n. StikIn Rental</p>
-                </div>
-                <button class="w-full sm:w-auto px-5 py-3 rounded-xl bg-blue-600 text-white hover:bg-blue-500 font-extrabold text-sm flex items-center justify-center transition-colors brutal-shadow">
-                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
-                    Salin
-                </button>
-            </div>
+            @endif
         </div>
     </div>
     
-    <div class="text-center mt-10">
-        <a href="/" class="inline-flex items-center justify-center px-6 py-3 bg-white border-2 border-slate-200 text-slate-600 font-extrabold rounded-xl hover:bg-slate-50 transition-colors brutal-shadow text-sm">
-            Kembali ke Beranda
-        </a>
+    <div class="mt-6 text-center">
+        <a href="{{ route('booking.units') }}" class="text-sm font-semibold text-[#0058be] hover:text-[#004395] transition-colors font-inter">Booking Unit Lain</a>
     </div>
 </div>
 @endsection

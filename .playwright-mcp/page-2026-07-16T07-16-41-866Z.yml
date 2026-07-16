@@ -1,0 +1,36 @@
+- generic [active] [ref=f6e1]:
+  - banner [ref=f6e2]:
+    - generic [ref=f6e4]:
+      - link "StikIn." [ref=f6e5] [cursor=pointer]:
+        - /url: /
+      - navigation [ref=f6e10]:
+        - link "Daftar Rental" [ref=f6e11] [cursor=pointer]:
+          - /url: http://localhost:8000
+      - link "Login Admin" [ref=f6e13] [cursor=pointer]:
+        - /url: http://localhost:8000/admin
+  - main [ref=f6e14]:
+    - generic [ref=f6e15]:
+      - generic [ref=f6e16]: Buka Setiap Hari 10:00 - 22:00
+      - heading "Main PS Tanpa Drama Rebutan." [level=1] [ref=f6e20]
+      - paragraph [ref=f6e21]: Pilih konsol favoritmu, cek jadwal kosong real-time, dan booking langsung dari HP.
+    - generic [ref=f6e22]:
+      - link "PS4 Tersedia PS4 Slim - Unit 1 Per jam Rp15.000" [ref=f6e23] [cursor=pointer]:
+        - /url: http://localhost:8000/schedule/1
+        - generic [ref=f6e24]:
+          - generic [ref=f6e25]: PS4
+          - generic [ref=f6e26]: Tersedia
+        - heading "PS4 Slim - Unit 1" [level=3] [ref=f6e31]
+        - generic [ref=f6e33]:
+          - paragraph [ref=f6e34]: Per jam
+          - paragraph [ref=f6e35]: Rp15.000
+      - link "PS5 Tersedia PS5 - Unit 2 Per jam Rp25.000" [ref=f6e39] [cursor=pointer]:
+        - /url: http://localhost:8000/schedule/2
+        - generic [ref=f6e40]:
+          - generic [ref=f6e41]: PS5
+          - generic [ref=f6e42]: Tersedia
+        - heading "PS5 - Unit 2" [level=3] [ref=f6e47]
+        - generic [ref=f6e49]:
+          - paragraph [ref=f6e50]: Per jam
+          - paragraph [ref=f6e51]: Rp25.000
+  - contentinfo [ref=f6e55]:
+    - paragraph [ref=f6e56]: © 2026 StikIn. All rights reserved.

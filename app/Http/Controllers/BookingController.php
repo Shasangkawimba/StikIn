@@ -22,6 +22,32 @@ class BookingController extends Controller
         return view('booking.schedule', compact('unit'));
     }
 
+    public function apiAvailability(Request $request, PsUnit $unit)
+    {
+        $date = $request->query('date');
+        if (!$date) {
+            return response()->json(['error' => 'Date is required'], 400);
+        }
+
+        // Get all active bookings for this unit on this date
+        $bookings = Booking::where('ps_unit_id', $unit->id)
+            ->whereDate('date', $date)
+            ->whereIn('status', [\App\Enums\BookingStatus::PENDING_PAYMENT, \App\Enums\BookingStatus::CONFIRMED])
+            ->get();
+
+        $bookedHours = [];
+        foreach ($bookings as $booking) {
+            $startHour = (int) date('H', strtotime($booking->start_time));
+            for ($i = 0; $i < $booking->duration_hours; $i++) {
+                $bookedHours[] = sprintf('%02d:00', $startHour + $i);
+            }
+        }
+
+        return response()->json([
+            'booked_hours' => array_unique($bookedHours)
+        ]);
+    }
+
     public function form(PsUnit $unit)
     {
         return view('booking.form', compact('unit'));

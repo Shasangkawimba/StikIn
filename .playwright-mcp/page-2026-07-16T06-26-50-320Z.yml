@@ -1,0 +1,43 @@
+- generic [active] [ref=f2e1]:
+  - banner [ref=f2e2]:
+    - generic [ref=f2e4]:
+      - link " StikIn." [ref=f2e5] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f2e6]: 
+        - generic [ref=f2e8]: StikIn.
+      - navigation [ref=f2e9]:
+        - link "Daftar Rental" [ref=f2e10] [cursor=pointer]:
+          - /url: http://localhost:8000
+        - link "Cara Pesan" [ref=f2e11] [cursor=pointer]:
+          - /url: "#"
+      - generic [ref=f2e12]:
+        - link "Login Admin" [ref=f2e13] [cursor=pointer]:
+          - /url: http://localhost:8000/admin
+        - text:  
+  - main [ref=f2e14]:
+    - generic [ref=f2e15]:
+      - generic [ref=f2e16]:
+        - heading "Login Admin" [level=2] [ref=f2e22]
+        - paragraph [ref=f2e23]: Masuk untuk mengelola rental PlayStation Anda.
+      - generic [ref=f2e24]:
+        - generic [ref=f2e26]:
+          - generic [ref=f2e27]:
+            - generic [ref=f2e28]: Email Address
+            - textbox "Email Address" [ref=f2e29]:
+              - /placeholder: admin@stikin.com
+          - generic [ref=f2e30]:
+            - generic [ref=f2e31]: Password
+            - textbox "Password" [ref=f2e32]:
+              - /placeholder: ••••••••
+          - generic [ref=f2e33]:
+            - generic [ref=f2e34]:
+              - checkbox "Ingat saya" [ref=f2e35]
+              - generic [ref=f2e36]: Ingat saya
+            - link "Lupa password?" [ref=f2e38] [cursor=pointer]:
+              - /url: "#"
+          - button "Masuk Dashboard" [ref=f2e40]
+        - paragraph [ref=f2e41]: © 2026 StikIn Rental System
+  - contentinfo [ref=f2e42]:
+    - generic [ref=f2e43]:
+      - generic [ref=f2e44]: 
+      - paragraph [ref=f2e45]: © 2026 StikIn. All rights reserved.

@@ -1,22 +1,24 @@
 @props(['status'])
 
 @php
-    $classes = match($status) {
-        'CONFIRMED' => 'bg-green-100 text-green-700',
-        'PENDING_PAYMENT' => 'bg-amber-100 text-amber-700',
-        'CANCELLED' => 'bg-red-100 text-red-700',
-        'COMPLETED' => 'bg-slate-100 text-slate-700',
-        default => 'bg-slate-100 text-slate-700',
+    $statusValue = $status instanceof \UnitEnum ? $status->value : $status;
+
+    $classes = match($statusValue) {
+        'CONFIRMED' => 'bg-[#22C55E]/15 text-[#166534] border border-[#22C55E]/20',
+        'PENDING_PAYMENT' => 'bg-[#F59E0B]/15 text-[#92400E] border border-[#F59E0B]/20',
+        'CANCELLED' => 'bg-[#EF4444]/15 text-[#991B1B] border border-[#EF4444]/20',
+        'COMPLETED' => 'bg-[#64748B]/15 text-[#334155] border border-[#64748B]/20',
+        default => 'bg-[#64748B]/15 text-[#334155] border border-[#64748B]/20',
     };
-    
+
     $labels = [
         'CONFIRMED' => 'Confirmed',
-        'PENDING_PAYMENT' => 'Pending Payment',
+        'PENDING_PAYMENT' => 'Pending',
         'CANCELLED' => 'Cancelled',
         'COMPLETED' => 'Completed',
     ];
 @endphp
 
-<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium {{ $classes }}">
-    {{ $labels[$status] ?? $status }}
+<span class="inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-widest font-inter {{ $classes }}">
+    {{ $labels[$statusValue] ?? $statusValue }}
 </span>

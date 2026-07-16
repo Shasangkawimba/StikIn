@@ -1,0 +1,52 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e4]:
+      - link " StikIn." [ref=e5] [cursor=pointer]:
+        - /url: /
+        - generic [ref=e6]: 
+        - generic [ref=e8]: StikIn.
+      - navigation [ref=e9]:
+        - link "Daftar Rental" [ref=e10] [cursor=pointer]:
+          - /url: http://localhost:8000
+        - link "Cara Pesan" [ref=e11] [cursor=pointer]:
+          - /url: "#"
+      - generic [ref=e12]:
+        - link "Login Admin" [ref=e13] [cursor=pointer]:
+          - /url: http://localhost:8000/admin
+        - text:  
+  - main [ref=e14]:
+    - generic [ref=e15]:
+      - generic [ref=e16]: Buka Setiap Hari 10:00 - 22:00
+      - heading "Main PS Tanpa Drama Rebutan." [level=1] [ref=e20]
+      - paragraph [ref=e21]: Pilih konsol favoritmu, cek jadwal kosong secara real-time, dan booking langsung dari HP tanpa perlu chat admin.
+    - generic [ref=e22]:
+      - generic [ref=e25]:
+        - generic [ref=e26]:
+          - generic [ref=e27]: PS4
+          - generic [ref=e28]: Tersedia
+        - generic [ref=e33]:
+          - generic [ref=e34]: 
+          - heading "PS4 Slim - Unit 1" [level=3] [ref=e36]
+        - generic [ref=e37]:
+          - generic [ref=e38]:
+            - paragraph [ref=e39]: Tarif Sewa
+            - paragraph [ref=e40]: Rp15.000/jam
+          - link "" [ref=e41] [cursor=pointer]:
+            - /url: http://localhost:8000/schedule/1
+      - generic [ref=e45]:
+        - generic [ref=e46]:
+          - generic [ref=e47]: PS5
+          - generic [ref=e48]: Tersedia
+        - generic [ref=e53]:
+          - generic [ref=e54]: 
+          - heading "PS5 - Unit 2" [level=3] [ref=e56]
+        - generic [ref=e57]:
+          - generic [ref=e58]:
+            - paragraph [ref=e59]: Tarif Sewa
+            - paragraph [ref=e60]: Rp25.000/jam
+          - link "" [ref=e61] [cursor=pointer]:
+            - /url: http://localhost:8000/schedule/2
+  - contentinfo [ref=e63]:
+    - generic [ref=e64]:
+      - generic [ref=e65]: 
+      - paragraph [ref=e66]: © 2026 StikIn. All rights reserved.

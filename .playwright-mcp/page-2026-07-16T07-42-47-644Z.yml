@@ -1,0 +1,74 @@
+- generic [active] [ref=f7e1]:
+  - banner [ref=f7e2]:
+    - generic [ref=f7e4]:
+      - link "StikIn." [ref=f7e5] [cursor=pointer]:
+        - /url: /
+      - navigation [ref=f7e10]:
+        - link "Daftar Rental" [ref=f7e11] [cursor=pointer]:
+          - /url: http://localhost:8000
+      - link "Login Admin" [ref=f7e13] [cursor=pointer]:
+        - /url: http://localhost:8000/admin
+  - main [ref=f7e14]:
+    - generic [ref=f7e15]:
+      - generic [ref=f7e16]: Buka Setiap Hari 10:00 - 22:00
+      - heading "Main PS Tanpa Drama Rebutan." [level=1] [ref=f7e20]
+      - paragraph [ref=f7e21]: Pilih konsol favoritmu, cek jadwal kosong real-time, dan booking langsung dari HP.
+    - generic [ref=f7e22]:
+      - link "PS4 Tersedia PS4 Slim - Unit 1 Per jam Rp15.000" [ref=f7e23] [cursor=pointer]:
+        - /url: http://localhost:8000/schedule/1
+        - generic [ref=f7e24]:
+          - generic [ref=f7e25]: PS4
+          - generic [ref=f7e26]: Tersedia
+        - heading "PS4 Slim - Unit 1" [level=3] [ref=f7e31]
+        - generic [ref=f7e33]:
+          - paragraph [ref=f7e34]: Per jam
+          - paragraph [ref=f7e35]: Rp15.000
+      - link "PS5 Tersedia PS5 - Unit 2 Per jam Rp25.000" [ref=f7e39] [cursor=pointer]:
+        - /url: http://localhost:8000/schedule/2
+        - generic [ref=f7e40]:
+          - generic [ref=f7e41]: PS5
+          - generic [ref=f7e42]: Tersedia
+        - heading "PS5 - Unit 2" [level=3] [ref=f7e47]
+        - generic [ref=f7e49]:
+          - paragraph [ref=f7e50]: Per jam
+          - paragraph [ref=f7e51]: Rp25.000
+    - generic [ref=f7e55]:
+      - generic [ref=f7e56]:
+        - heading "Booking Cuma 3 Langkah" [level=2] [ref=f7e57]
+        - paragraph [ref=f7e58]: Gak perlu repot datang buat cek jadwal kosong. Semuanya online, real-time.
+      - generic [ref=f7e59]:
+        - generic [ref=f7e60]:
+          - generic [ref=f7e61]: "1"
+          - heading "Pilih Konsol & Jadwal" [level=3] [ref=f7e62]
+          - paragraph [ref=f7e63]: Cek status ketersediaan PS4 atau PS5 secara real-time langsung dari HP kamu.
+        - generic [ref=f7e64]:
+          - generic [ref=f7e65]: "2"
+          - heading "Isi Data Diri" [level=3] [ref=f7e66]
+          - paragraph [ref=f7e67]: Masukkan nama dan nomor WhatsApp untuk pengiriman e-tiket booking.
+        - generic [ref=f7e68]:
+          - generic [ref=f7e69]: "3"
+          - heading "Bayar & Main" [level=3] [ref=f7e70]
+          - paragraph [ref=f7e71]: Transfer sesuai total harga, konfirmasi via WhatsApp, dan siap mabar!
+    - generic [ref=f7e72]:
+      - generic [ref=f7e73]:
+        - heading "Fokus Main, Sisanya Kami Urus" [level=2] [ref=f7e74]
+        - paragraph [ref=f7e75]: Fasilitas dan pelayanan ekstra biar pengalaman gaming kamu maksimal.
+      - generic [ref=f7e76]:
+        - generic [ref=f7e81]:
+          - generic [ref=f7e82]: Koleksi Terkini
+          - heading "Game Selalu Update" [level=3] [ref=f7e83]
+          - paragraph [ref=f7e84]: EA FC 24, Tekken 8, sampai game eksklusif PlayStation terbaru langsung bisa dimainkan.
+        - generic [ref=f7e89]:
+          - heading "No Stick Drifting" [level=3] [ref=f7e90]
+          - paragraph [ref=f7e91]: Stik selalu dicek dan diservis rutin. Mabar makin presisi.
+        - generic [ref=f7e96]:
+          - heading "Ruangan AC" [level=3] [ref=f7e97]
+          - paragraph [ref=f7e98]: Suhu sejuk maksimal, main berjam-jam tetep pw dan betah.
+        - generic [ref=f7e99]:
+          - generic [ref=f7e100]:
+            - heading "Pesan Makanan & Minuman" [level=3] [ref=f7e101]
+            - paragraph [ref=f7e102]: Lapar pas lagi asyik main? Ada Indomie, snack, dan kopi dingin yang siap diantar langsung ke mejamu.
+          - link "Lihat Menu di WA" [ref=f7e104] [cursor=pointer]:
+            - /url: https://wa.me/6281234567890
+  - contentinfo [ref=f7e105]:
+    - paragraph [ref=f7e106]: © 2026 StikIn. All rights reserved.

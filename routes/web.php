@@ -9,6 +9,7 @@ use App\Http\Controllers\AuthController;
 
 Route::get('/', [BookingController::class, 'units'])->name('booking.units');
 Route::get('/schedule/{unit}', [BookingController::class, 'schedule'])->name('booking.schedule');
+Route::get('/api/availability/{unit}', [BookingController::class, 'apiAvailability'])->name('api.availability');
 Route::get('/book/{unit}', [BookingController::class, 'form'])->name('booking.form');
 Route::post('/book/{unit}', [BookingController::class, 'store'])->name('booking.store');
 Route::get('/summary/{booking}', [BookingController::class, 'summary'])->name('booking.summary');

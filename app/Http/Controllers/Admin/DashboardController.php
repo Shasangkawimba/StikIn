@@ -11,10 +11,11 @@ class DashboardController extends Controller
 {
     public function index()
     {
-        $totalBookings = Booking::count();
+        $todayBookings = Booking::whereDate('created_at', today())->count();
         $activeUnits = PsUnit::where('is_active', true)->count();
-        $pendingBookings = Booking::where('status', 'PENDING_PAYMENT')->count();
+        $pendingCount = Booking::where('status', 'PENDING_PAYMENT')->count();
+        $recentBookings = Booking::with('psUnit')->latest()->take(5)->get();
         
-        return view('admin.dashboard', compact('totalBookings', 'activeUnits', 'pendingBookings'));
+        return view('admin.dashboard', compact('todayBookings', 'activeUnits', 'pendingCount', 'recentBookings'));
     }
 }
