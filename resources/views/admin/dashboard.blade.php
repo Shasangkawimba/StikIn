@@ -67,7 +67,8 @@
         </a>
     </div>
     
-    <div class="overflow-x-auto">
+    <!-- Desktop Table -->
+    <div class="hidden md:block overflow-x-auto">
         <table class="w-full text-left border-collapse">
             <thead>
                 <tr class="bg-[#f9f9ff] border-b border-[#c2c6d6]/40 text-[11px] uppercase tracking-widest font-bold text-[#585f67] font-inter">
@@ -108,6 +109,39 @@
                 @endforelse
             </tbody>
         </table>
+    </div>
+
+    <!-- Mobile Cards -->
+    <div class="md:hidden divide-y divide-[#c2c6d6]/40">
+        @forelse($recentBookings as $booking)
+        <div class="p-5 hover:bg-[#f0f3ff]/50 transition-colors">
+            <div class="flex items-center justify-between mb-3">
+                <p class="font-bold text-[#111c2d] font-inter">#{{ str_pad($booking->id, 5, '0', STR_PAD_LEFT) }}</p>
+                <x-status-badge :status="$booking->status" />
+            </div>
+            
+            <div class="bg-[#f9f9ff] rounded-xl p-3 mb-3 border border-[#c2c6d6]/30">
+                <p class="text-xs text-[#585f67] mb-1 font-medium">Pelanggan</p>
+                <p class="font-bold text-[#111c2d] text-sm">{{ $booking->customer_name }}</p>
+                <p class="text-xs text-[#585f67] font-inter mt-0.5">{{ $booking->customer_whatsapp }}</p>
+            </div>
+
+            <div class="flex items-end justify-between">
+                <div>
+                    <p class="font-bold text-[#111c2d] text-sm">{{ $booking->psUnit->name }} <span class="text-[#585f67] font-normal text-xs ml-1">({{ $booking->duration_hours }} Jam)</span></p>
+                    <p class="text-xs font-semibold text-[#0058be] mt-0.5 font-inter">
+                        {{ \Carbon\Carbon::parse($booking->date)->format('d/m') }}, {{ \Carbon\Carbon::parse($booking->start_time)->format('H:i') }}
+                    </p>
+                </div>
+                <p class="text-xs text-[#585f67] font-medium">{{ $booking->created_at->diffForHumans() }}</p>
+            </div>
+        </div>
+        @empty
+        <div class="py-12 px-6 text-center text-[#585f67]">
+            <svg class="w-12 h-12 mx-auto text-[#c2c6d6] mb-3" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg>
+            <p class="font-medium text-sm">Belum ada booking hari ini.</p>
+        </div>
+        @endforelse
     </div>
 </div>
 @endsection
