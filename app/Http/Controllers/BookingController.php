@@ -2,18 +2,20 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\PsUnit;
-use App\Models\Booking;
-use Illuminate\Http\Request;
-use App\Http\Requests\StoreBookingRequest;
 use App\Actions\Bookings\CreateBookingAction;
+use App\Enums\BookingStatus;
 use App\Exceptions\BookingConflictException;
+use App\Http\Requests\StoreBookingRequest;
+use App\Models\Booking;
+use App\Models\PsUnit;
+use Illuminate\Http\Request;
 
 class BookingController extends Controller
 {
     public function units()
     {
         $units = PsUnit::where('is_active', true)->get();
+
         return view('booking.units', compact('units'));
     }
 
@@ -25,14 +27,14 @@ class BookingController extends Controller
     public function apiAvailability(Request $request, PsUnit $unit)
     {
         $date = $request->query('date');
-        if (!$date) {
+        if (! $date) {
             return response()->json(['error' => 'Date is required'], 400);
         }
 
         // Get all active bookings for this unit on this date
         $bookings = Booking::where('ps_unit_id', $unit->id)
             ->whereDate('date', $date)
-            ->whereIn('status', [\App\Enums\BookingStatus::PENDING_PAYMENT, \App\Enums\BookingStatus::CONFIRMED])
+            ->whereIn('status', [BookingStatus::PENDING_PAYMENT, BookingStatus::CONFIRMED])
             ->get();
 
         $bookedHours = [];
@@ -44,7 +46,7 @@ class BookingController extends Controller
         }
 
         return response()->json([
-            'booked_hours' => array_unique($bookedHours)
+            'booked_hours' => array_unique($bookedHours),
         ]);
     }
 
@@ -66,7 +68,7 @@ class BookingController extends Controller
 
         } catch (BookingConflictException $e) {
             return back()->withInput()->withErrors([
-                'conflict' => $e->getMessage()
+                'conflict' => $e->getMessage(),
             ]);
         }
     }

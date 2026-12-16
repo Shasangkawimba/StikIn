@@ -2,12 +2,12 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Actions\Bookings\CancelBookingAction;
+use App\Actions\Bookings\CompleteBookingAction;
+use App\Actions\Bookings\ConfirmBookingAction;
 use App\Http\Controllers\Controller;
 use App\Models\Booking;
 use Illuminate\Http\Request;
-use App\Actions\Bookings\ConfirmBookingAction;
-use App\Actions\Bookings\CancelBookingAction;
-use App\Actions\Bookings\CompleteBookingAction;
 
 class BookingManagementController extends Controller
 {
@@ -29,6 +29,7 @@ class BookingManagementController extends Controller
     {
         try {
             $action->execute($booking);
+
             return back()->with('success', 'Booking berhasil dikonfirmasi.');
         } catch (\Exception $e) {
             return back()->with('error', $e->getMessage());
@@ -39,6 +40,7 @@ class BookingManagementController extends Controller
     {
         try {
             $action->execute($booking);
+
             return back()->with('success', 'Booking berhasil dibatalkan.');
         } catch (\Exception $e) {
             return back()->with('error', $e->getMessage());
@@ -49,6 +51,7 @@ class BookingManagementController extends Controller
     {
         try {
             $action->execute($booking);
+
             return back()->with('success', 'Booking ditandai selesai.');
         } catch (\Exception $e) {
             return back()->with('error', $e->getMessage());

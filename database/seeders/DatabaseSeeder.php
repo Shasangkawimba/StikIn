@@ -2,11 +2,11 @@
 
 namespace Database\Seeders;
 
-use App\Models\PsUnit;
+use App\Enums\BookingStatus;
 use App\Models\Booking;
+use App\Models\PsUnit;
 use App\Models\Setting;
 use App\Models\User;
-use App\Enums\BookingStatus;
 use Carbon\Carbon;
 use Illuminate\Database\Seeder;
 
@@ -49,7 +49,7 @@ class DatabaseSeeder extends Seeder
 
         // Dummy Bookings for today
         $today = Carbon::today()->format('Y-m-d');
-        
+
         Booking::create([
             'ps_unit_id' => $ps5->id,
             'customer_name' => 'Budi',
@@ -82,7 +82,7 @@ class DatabaseSeeder extends Seeder
             'total_price' => 25000,
             'status' => BookingStatus::COMPLETED,
         ]);
-        
+
         Booking::create([
             'ps_unit_id' => $ps4->id,
             'customer_name' => 'Deni',

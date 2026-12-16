@@ -11,6 +11,7 @@ class PsUnitController extends Controller
     public function index()
     {
         $units = PsUnit::orderBy('created_at', 'desc')->get();
+
         return view('admin.units.index', compact('units'));
     }
 
@@ -25,7 +26,7 @@ class PsUnitController extends Controller
             'name' => 'required|string|max:255',
             'type' => 'required|string|max:50',
             'price_per_hour' => 'required|numeric|min:1',
-            'is_active' => 'boolean'
+            'is_active' => 'boolean',
         ]);
 
         $data['is_active'] = $request->has('is_active');
@@ -46,7 +47,7 @@ class PsUnitController extends Controller
             'name' => 'required|string|max:255',
             'type' => 'required|string|max:50',
             'price_per_hour' => 'required|numeric|min:1',
-            'is_active' => 'boolean'
+            'is_active' => 'boolean',
         ]);
 
         $data['is_active'] = $request->has('is_active');

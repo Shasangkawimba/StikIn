@@ -1,11 +1,11 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\BookingController;
-use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\BookingManagementController;
+use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\PsUnitController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BookingController;
+use Illuminate\Support\Facades\Route;
 
 Route::get('/', [BookingController::class, 'units'])->name('booking.units');
 Route::get('/schedule/{unit}', [BookingController::class, 'schedule'])->name('booking.schedule');
@@ -22,7 +22,7 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 // Admin routes (Protected)
 Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
-    
+
     // Booking Management
     Route::get('/bookings', [BookingManagementController::class, 'index'])->name('bookings.index');
     Route::post('/bookings/{booking}/confirm', [BookingManagementController::class, 'confirm'])->name('bookings.confirm');

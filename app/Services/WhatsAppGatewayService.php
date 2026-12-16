@@ -9,9 +9,9 @@ class WhatsAppGatewayService
 {
     /**
      * Kirim pesan WhatsApp menggunakan Fonnte API.
-     * 
-     * @param string $phoneNumber Nomor tujuan (format: 08xx atau 628xx)
-     * @param string $message Isi pesan
+     *
+     * @param  string  $phoneNumber  Nomor tujuan (format: 08xx atau 628xx)
+     * @param  string  $message  Isi pesan
      */
     public function send(string $phoneNumber, string $message): void
     {
@@ -19,6 +19,7 @@ class WhatsAppGatewayService
 
         if (empty($token)) {
             Log::warning('Fonnte token is not set. WhatsApp message was not sent.');
+
             return;
         }
 
@@ -30,11 +31,11 @@ class WhatsAppGatewayService
                     'message' => $message,
                 ]);
 
-            if (!$response->successful()) {
-                Log::error('Fonnte API error: ' . $response->body());
+            if (! $response->successful()) {
+                Log::error('Fonnte API error: '.$response->body());
             }
         } catch (\Exception $e) {
-            Log::error('WhatsApp Gateway connection failed: ' . $e->getMessage());
+            Log::error('WhatsApp Gateway connection failed: '.$e->getMessage());
             // Sengaja tidak di-throw ulang agar tidak menggagalkan proses booking (Hard Rule)
         }
     }

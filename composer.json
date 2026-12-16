@@ -1,9 +1,9 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/laravel",
+    "name": "stikin/stikin",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
-    "keywords": ["laravel", "framework"],
+    "description": "StikIn — sistem booking rental PlayStation (Laravel + Blade + Alpine.js).",
+    "keywords": ["laravel", "booking", "playstation", "rental"],
     "license": "MIT",
     "require": {
         "php": "^8.3",

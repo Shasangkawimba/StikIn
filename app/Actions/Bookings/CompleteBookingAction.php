@@ -2,8 +2,8 @@
 
 namespace App\Actions\Bookings;
 
-use App\Models\Booking;
 use App\Enums\BookingStatus;
+use App\Models\Booking;
 use Exception;
 
 class CompleteBookingAction
@@ -12,11 +12,11 @@ class CompleteBookingAction
     {
         // Validasi urutan status (Hanya CONFIRMED yang bisa diselesaikan)
         if ($booking->status !== BookingStatus::CONFIRMED) {
-            throw new Exception("Hanya booking yang sudah dikonfirmasi yang dapat ditandai selesai.");
+            throw new Exception('Hanya booking yang sudah dikonfirmasi yang dapat ditandai selesai.');
         }
 
         $booking->update([
-            'status' => BookingStatus::COMPLETED
+            'status' => BookingStatus::COMPLETED,
         ]);
 
         return $booking;

@@ -2,13 +2,13 @@
 
 namespace App\Actions\Bookings;
 
-use App\Models\Booking;
-use App\Models\PsUnit;
+use App\Actions\Notifications\SendWhatsAppNotificationAction;
 use App\Enums\BookingStatus;
 use App\Exceptions\BookingConflictException;
+use App\Models\Booking;
+use App\Models\PsUnit;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
-use App\Actions\Notifications\SendWhatsAppNotificationAction;
 
 class CreateBookingAction
 {
@@ -49,7 +49,7 @@ class CreateBookingAction
                 $waAction = app(SendWhatsAppNotificationAction::class);
                 $waAction->execute($booking);
             } catch (\Exception $e) {
-                Log::error('Failed to send WhatsApp notification for new booking: ' . $e->getMessage());
+                Log::error('Failed to send WhatsApp notification for new booking: '.$e->getMessage());
             }
 
             return $booking;

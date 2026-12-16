@@ -25,7 +25,7 @@ class StoreBookingRequest extends FormRequest
             'notes' => ['nullable', 'string', 'max:1000'],
         ];
     }
-    
+
     public function messages(): array
     {
         return [

@@ -1,58 +1,102 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# StikIn
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Sistem booking rental PlayStation: pelanggan melihat jadwal unit secara real-time, memesan tanpa akun, dan membayar manual; pemilik mengelola booking, verifikasi pembayaran, dan unit PS lewat dashboard admin. Notifikasi booking baru dikirim otomatis ke WhatsApp via Fonnte.
 
-## About Laravel
+Fitur inti adalah **anti-double-booking**: satu unit tidak bisa dibooking ganda pada `(ps_unit_id, date, start_time)` yang sama, dijaga dengan `lockForUpdate()` di transaksi + unique index di database.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Fitur
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- Halaman publik: daftar unit aktif, jadwal slot per jam, form booking guest, ringkasan/e-tiket + info pembayaran
+- Notifikasi WhatsApp ke pelanggan dan admin (Fonnte), kegagalan WA tidak membatalkan booking
+- Login admin (single admin/pemilik)
+- Dashboard admin: ringkasan, kelola booking (konfirmasi, batalkan, selesaikan sesuai urutan status), CRUD unit PS
+- Tampilan mobile-first (Blade + Tailwind CSS 4 + Alpine.js)
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Tech Stack
 
-## Learning Laravel
+- PHP 8.3+ / Laravel 13
+- Blade + Alpine.js + Tailwind CSS 4 + Vite 8
+- Database: SQLite untuk lokal, MySQL/MariaDB untuk production (migration unique slot memakai virtual generated column MySQL)
+- Fonnte WhatsApp Gateway
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Menjalankan di Lokal
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Prasyarat: PHP 8.3+, Composer, Node.js 22+.
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+composer install
+cp .env.example .env
+php artisan key:generate
+touch database/database.sqlite
+php artisan migrate --seed
+npm ci
+npm run build
+php artisan serve
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Buka http://localhost:8000.
 
-## Contributing
+Untuk pengembangan frontend dengan hot reload, jalankan `npm run dev` (atau `composer dev` untuk server + queue + Vite sekaligus).
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### Akun Admin dari Seeder
 
-## Code of Conduct
+`php artisan migrate --seed` membuat data contoh (unit PS, booking dummy) dan akun admin:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+- Email: `admin@stikin.com`
+- Password: `password`
 
-## Security Vulnerabilities
+**Ganti password ini** sebelum dipakai sungguhan. Di production jangan jalankan `db:seed`; buat admin dengan password kuat (lihat panduan deploy).
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Environment Penting
 
-## License
+| Variabel | Keterangan |
+|---|---|
+| `APP_ENV`, `APP_DEBUG` | Production: `production`, `false` |
+| `APP_URL` | URL publik aplikasi |
+| `APP_KEY` | Dihasilkan `php artisan key:generate` |
+| `DB_CONNECTION`, `DB_*` | `sqlite` lokal; `mysql` + kredensial MySQL di production |
+| `FONNTE_TOKEN` | Token API Fonnte |
+| `FONNTE_ADMIN_PHONE` | Nomor WhatsApp admin penerima notifikasi booking baru |
+| `QUEUE_CONNECTION`, `SESSION_DRIVER`, `CACHE_STORE` | Default `database`; pastikan tabel tersedia via migration |
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Script
+
+| Perintah | Fungsi |
+|---|---|
+| `php artisan serve` | Jalankan server lokal |
+| `npm run dev` | Vite dev server (hot reload) |
+| `npm run build` | Build aset production ke `public/build/` |
+| `php artisan test` | Jalankan test PHPUnit |
+| `./vendor/bin/pint` | Format PHP (Laravel Pint) |
+| `php artisan migrate --seed` | Migrasi database + data contoh lokal |
+
+## Struktur Proyek
+
+```
+app/
+  Actions/Bookings/       Create/Confirm/Cancel/Complete booking (business logic + anti-bentrok)
+  Actions/Notifications/  SendWhatsAppNotificationAction
+  Http/Controllers/       BookingController (publik), AuthController, Admin/*
+  Models/                 Booking, PsUnit, Setting, User
+  Services/               WhatsAppGatewayService (Fonnte)
+  Enums/BookingStatus.php PENDING_PAYMENT, CONFIRMED, COMPLETED, CANCELLED
+database/migrations/      Schema + unique index slot aktif
+resources/views/          Blade: booking/*, admin/*, auth/*, components/*
+resources/js/alpine/      bookingCalendar.js, bookingForm.js
+routes/web.php            Route publik + admin
+docs/DEPLOY-VPS.md        Panduan deploy production ke VPS
+```
+
+## Panduan & Aturan Proyek
+
+- [docs/DEPLOY-VPS.md](docs/DEPLOY-VPS.md) — deploy lengkap ke VPS (Nginx, PHP-FPM, MySQL, HTTPS, WhatsApp, backup, update, troubleshooting)
+- [PRD.md](PRD.md) — kebutuhan produk dan alur pengguna
+- [ARCHITECTURE.md](ARCHITECTURE.md) — arsitektur dan pola anti-double-booking
+- [DESIGN.md](DESIGN.md) — design system
+- [AGENTS.md](AGENTS.md) — aturan keras untuk kontributor/AI agent
+
+## Catatan Sebelum Go-Live
+
+- Ganti data rekening pembayaran dan nomor WhatsApp admin yang masih hardcoded di `resources/views/booking/summary.blade.php`, `resources/views/layouts/app.blade.php`, `resources/views/booking/units.blade.php`, dan `app/Actions/Notifications/SendWhatsAppNotificationAction.php`.
+- Pastikan `FONNTE_TOKEN` dan `FONNTE_ADMIN_PHONE` terisi dan sudah diuji.
+- Jangan commit `.env`; gunakan `.env.example` sebagai templat.
