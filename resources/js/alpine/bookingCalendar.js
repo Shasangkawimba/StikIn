@@ -46,9 +46,9 @@ export default (unitId) => {
             const data = await response.json();
             const bookedHours = data.booked_hours || [];
             
-            // Generate time slots from 10:00 to 22:00
+            // Generate time slots from 10:00 to 21:00 (tutup 22:00)
             const slots = [];
-            for (let i = 10; i <= 22; i++) {
+            for (let i = 10; i <= 21; i++) {
                 const label = `${i.toString().padStart(2, '0')}:00`;
                 slots.push({
                     label: label,
@@ -59,7 +59,7 @@ export default (unitId) => {
         } catch (error) {
             console.error('Error fetching availability:', error);
             // Fallback to all available if error
-            this.times = Array.from({length: 13}, (_, i) => ({
+            this.times = Array.from({length: 12}, (_, i) => ({
                 label: `${(i + 10).toString().padStart(2, '0')}:00`,
                 available: true
             }));

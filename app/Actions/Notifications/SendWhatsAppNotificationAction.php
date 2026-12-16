@@ -29,7 +29,7 @@ class SendWhatsAppNotificationAction
         $customerMessage .= '⏰ Jam: '.Carbon::parse($booking->start_time)->format('H:i')." ({$booking->duration_hours} Jam)\n\n";
         $customerMessage .= '💰 *Total Tagihan: Rp'.number_format($booking->total_price, 0, ',', '.')."*\n\n";
         $customerMessage .= "Silakan lakukan pembayaran ke:\n";
-        $customerMessage .= "🏦 BCA 1234567890 a.n. StikIn Rental\n\n";
+        $customerMessage .= "🏦 BCA 8273645192 a.n. StikIn Playstation\n\n";
         $customerMessage .= 'Jadwal Anda otomatis terkunci setelah admin memverifikasi pembayaran. Terima kasih!';
 
         $this->waGateway->send($booking->customer_whatsapp, $customerMessage);

@@ -22,8 +22,8 @@ class DatabaseSeeder extends Seeder
         ]);
 
         // Settings
-        Setting::create(['key' => 'payment_info', 'value' => 'BCA 123456789 a.n. StikIn']);
-        Setting::create(['key' => 'whatsapp_admin_number', 'value' => '08123456789']);
+        Setting::create(['key' => 'payment_info', 'value' => 'BCA 8273645192 a.n. StikIn Playstation']);
+        Setting::create(['key' => 'whatsapp_admin_number', 'value' => '081234567890']);
 
         // PS Units
         $ps4 = PsUnit::create([
@@ -55,7 +55,7 @@ class DatabaseSeeder extends Seeder
             'customer_name' => 'Budi',
             'customer_whatsapp' => '08111111111',
             'date' => $today,
-            'start_time' => '13:00:00',
+            'start_time' => '13:00',
             'duration_hours' => 2,
             'total_price' => 50000,
             'status' => BookingStatus::CONFIRMED,
@@ -66,7 +66,7 @@ class DatabaseSeeder extends Seeder
             'customer_name' => 'Andi',
             'customer_whatsapp' => '08222222222',
             'date' => $today,
-            'start_time' => '15:00:00',
+            'start_time' => '15:00',
             'duration_hours' => 3,
             'total_price' => 45000,
             'status' => BookingStatus::PENDING_PAYMENT,
@@ -77,7 +77,7 @@ class DatabaseSeeder extends Seeder
             'customer_name' => 'Citra',
             'customer_whatsapp' => '08333333333',
             'date' => $today,
-            'start_time' => '18:00:00',
+            'start_time' => '18:00',
             'duration_hours' => 1,
             'total_price' => 25000,
             'status' => BookingStatus::COMPLETED,
@@ -88,7 +88,7 @@ class DatabaseSeeder extends Seeder
             'customer_name' => 'Deni',
             'customer_whatsapp' => '08444444444',
             'date' => $today,
-            'start_time' => '20:00:00',
+            'start_time' => '20:00',
             'duration_hours' => 2,
             'total_price' => 30000,
             'status' => BookingStatus::CANCELLED,

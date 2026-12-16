@@ -3,8 +3,8 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\PsUnitRequest;
 use App\Models\PsUnit;
-use Illuminate\Http\Request;
 
 class PsUnitController extends Controller
 {
@@ -20,16 +20,10 @@ class PsUnitController extends Controller
         return view('admin.units.form');
     }
 
-    public function store(Request $request)
+    public function store(PsUnitRequest $request)
     {
-        $data = $request->validate([
-            'name' => 'required|string|max:255',
-            'type' => 'required|string|max:50',
-            'price_per_hour' => 'required|numeric|min:1',
-            'is_active' => 'boolean',
-        ]);
-
-        $data['is_active'] = $request->has('is_active');
+        $data = $request->validated();
+        $data['is_active'] = $request->boolean('is_active');
 
         PsUnit::create($data);
 
@@ -41,16 +35,10 @@ class PsUnitController extends Controller
         return view('admin.units.form', compact('unit'));
     }
 
-    public function update(Request $request, PsUnit $unit)
+    public function update(PsUnitRequest $request, PsUnit $unit)
     {
-        $data = $request->validate([
-            'name' => 'required|string|max:255',
-            'type' => 'required|string|max:50',
-            'price_per_hour' => 'required|numeric|min:1',
-            'is_active' => 'boolean',
-        ]);
-
-        $data['is_active'] = $request->has('is_active');
+        $data = $request->validated();
+        $data['is_active'] = $request->boolean('is_active');
 
         $unit->update($data);
 

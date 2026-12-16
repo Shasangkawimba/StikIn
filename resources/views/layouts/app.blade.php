@@ -105,7 +105,7 @@
         </div>
 
         <!-- Mobile Menu Panel -->
-        <div class="md:hidden border-t border-[#c2c6d6]/60 bg-[#f9f9ff]/95 backdrop-blur-xl font-inter" x-show="mobileMenuOpen" x-collapse x-cloak>
+        <div class="md:hidden border-t border-[#c2c6d6]/60 bg-[#f9f9ff]/95 backdrop-blur-xl font-inter" x-show="mobileMenuOpen" x-cloak>
             <div class="px-5 pt-3 pb-4 space-y-1">
                 @if(request()->is('admin*'))
                     <a href="{{ route('admin.dashboard') }}" class="block px-4 py-3 rounded-xl font-semibold text-sm {{ request()->routeIs('admin.dashboard') ? 'bg-[#0058be]/10 text-[#0058be]' : 'text-[#424754]' }}">Summary</a>

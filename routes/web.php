@@ -12,11 +12,11 @@ Route::get('/schedule/{unit}', [BookingController::class, 'schedule'])->name('bo
 Route::get('/api/availability/{unit}', [BookingController::class, 'apiAvailability'])->name('api.availability');
 Route::get('/book/{unit}', [BookingController::class, 'form'])->name('booking.form');
 Route::post('/book/{unit}', [BookingController::class, 'store'])->name('booking.store');
-Route::get('/summary/{booking}', [BookingController::class, 'summary'])->name('booking.summary');
+Route::get('/summary/{booking}', [BookingController::class, 'summary'])->name('booking.summary')->middleware('signed');
 
 // Admin Auth
 Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
-Route::post('/login', [AuthController::class, 'login'])->name('login.post');
+Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1')->name('login.post');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 // Admin routes (Protected)

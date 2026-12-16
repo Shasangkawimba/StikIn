@@ -53,7 +53,7 @@
                 <label for="customer_whatsapp" class="block text-[13px] font-bold text-[#424754] mb-2 font-inter uppercase tracking-wide">Nomor WhatsApp</label>
                 <input type="tel" name="customer_whatsapp" id="customer_whatsapp" value="{{ old('customer_whatsapp') }}" required
                     class="w-full px-4 py-3.5 rounded-[12px] bg-white border border-[#c2c6d6] text-[#111c2d] placeholder:text-[#585f67]/60 focus:border-[#0058be] focus:ring-[3px] focus:ring-[#0058be]/15 outline-none transition-all text-base font-semibold shadow-sm"
-                    placeholder="08123456789">
+                    placeholder="081234567890">
                 <p class="text-[11px] text-[#585f67] mt-2 font-medium">E-tiket akan dikirim ke nomor ini.</p>
             </div>
 

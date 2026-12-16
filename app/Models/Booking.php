@@ -21,7 +21,6 @@ class Booking extends Model
     ];
 
     protected $casts = [
-        'date' => 'date',
         'duration_hours' => 'integer',
         'total_price' => 'integer',
         'status' => BookingStatus::class,
