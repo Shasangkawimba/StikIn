@@ -24,7 +24,7 @@ class WhatsAppGatewayService
         }
 
         try {
-            $response = Http::withToken($token)
+            $response = Http::withHeaders(['Authorization' => $token])
                 ->timeout(10) // Hindari block panjang jika API down
                 ->post('https://api.fonnte.com/send', [
                     'target' => $phoneNumber,
