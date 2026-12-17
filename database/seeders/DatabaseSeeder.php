@@ -23,7 +23,7 @@ class DatabaseSeeder extends Seeder
 
         // Settings
         Setting::create(['key' => 'payment_info', 'value' => 'BCA 8273645192 a.n. StikIn Playstation']);
-        Setting::create(['key' => 'whatsapp_admin_number', 'value' => '081234567890']);
+        Setting::create(['key' => 'whatsapp_admin_number', 'value' => '082210864720']);
 
         // PS Units
         $ps4 = PsUnit::create([

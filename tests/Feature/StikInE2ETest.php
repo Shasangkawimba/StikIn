@@ -159,6 +159,7 @@ class StikInE2ETest extends TestCase
         Http::assertSentCount(2);
         Http::assertSent(fn ($request) => $request['target'] === '081234567890');
         Http::assertSent(fn ($request) => $request['target'] === '081234567890' && str_contains($request['message'], 'BOOKING BARU'));
+        Http::assertSent(fn ($request) => str_contains($request['message'], '/summary/') && str_contains($request['message'], 'signature='));
     }
 
     public function test_whatsapp_failure_does_not_cancel_booking(): void

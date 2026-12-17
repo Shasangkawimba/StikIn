@@ -5,6 +5,7 @@ namespace App\Actions\Notifications;
 use App\Models\Booking;
 use App\Services\WhatsAppGatewayService;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\URL;
 
 class SendWhatsAppNotificationAction
 {
@@ -30,6 +31,7 @@ class SendWhatsAppNotificationAction
         $customerMessage .= '💰 *Total Tagihan: Rp'.number_format($booking->total_price, 0, ',', '.')."*\n\n";
         $customerMessage .= "Silakan lakukan pembayaran ke:\n";
         $customerMessage .= "🏦 BCA 8273645192 a.n. StikIn Playstation\n\n";
+        $customerMessage .= '🔗 Lihat e-tiket: '.URL::signedRoute('booking.summary', ['booking' => $booking])."\n\n";
         $customerMessage .= 'Jadwal Anda otomatis terkunci setelah admin memverifikasi pembayaran. Terima kasih!';
 
         $this->waGateway->send($booking->customer_whatsapp, $customerMessage);
